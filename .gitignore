@@ -1,0 +1,15 @@
+# Godot 4+ cache and local editor state
+/.godot/
+
+# Temporary and OS/Python artifacts
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+export_presets.cfg
+/builds/
+/raw_audio/
+/node_modules/
+/docs/guide/.vitepress/cache/
+/docs/guide/.vitepress/dist/

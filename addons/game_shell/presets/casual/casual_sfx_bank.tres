@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MenuSfxBank" format=3]
+
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/back.wav" id="1_p517r"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/click.wav" id="2_2pngj"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/error.wav" id="3_n5ehd"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/hover.wav" id="4_rs1s8"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/pause_close.wav" id="5_tj4u7"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/pause_open.wav" id="6_fythv"]
+[ext_resource type="Script" path="res://addons/game_shell/resources/menu_sfx_bank.gd" id="7_o656p"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/slider_tick.wav" id="8_ijehf"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/tab_switch.wav" id="9_d55gf"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/toggle_off.wav" id="10_w7xux"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/toggle_on.wav" id="11_b72yc"]
+
+[resource]
+script = ExtResource("7_o656p")
+hover = ExtResource("4_rs1s8")
+click = ExtResource("2_2pngj")
+back = ExtResource("1_p517r")
+toggle_on = ExtResource("11_b72yc")
+toggle_off = ExtResource("10_w7xux")
+slider_tick = ExtResource("8_ijehf")
+tab_switch = ExtResource("9_d55gf")
+pause_open = ExtResource("6_fythv")
+pause_close = ExtResource("5_tj4u7")
+error = ExtResource("3_n5ehd")

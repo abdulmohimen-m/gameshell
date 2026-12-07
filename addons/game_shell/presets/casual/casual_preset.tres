@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="MenuPreset" format=3]
+
+[ext_resource type="Shader" path="res://addons/game_shell/presets/casual/backdrop_casual.gdshader" id="1_0q52d"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/bg_casual.png" id="2_kcuun"]
+[ext_resource type="AudioStream" path="res://addons/game_shell/presets/casual/audio/bgm_casual.wav" id="3_sqnqn"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/ui/circular_ring_progress.png" id="4_p312d"]
+[ext_resource type="Script" path="res://addons/game_shell/resources/menu_preset.gd" id="4_u5x86"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/ui/circular_ring_under.png" id="5_jb676"]
+[ext_resource type="Resource" path="res://addons/game_shell/presets/casual/casual_sfx_bank.tres" id="5_w2dkk"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/ui/emblem_casual.png" id="6_1a77e"]
+[ext_resource type="Theme" path="res://addons/game_shell/presets/casual/casual_theme.tres" id="6_p312d"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/ui/joystick_base.png" id="7_iuxnw"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/ui/divider_gem.png" id="7_kn8qd"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/ui/joystick_knob.png" id="8_kn8qd"]
+[ext_resource type="Texture2D" path="res://addons/game_shell/presets/casual/assets/transition_casual_hold.png" id="12_5o23h"]
+[ext_resource type="VideoStream" path="res://addons/game_shell/presets/casual/assets/transition_casual_in.ogv" id="13_0hbhc"]
+[ext_resource type="VideoStream" path="res://addons/game_shell/presets/casual/assets/transition_casual_out.ogv" id="14_ayaqm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5o23h"]
+shader = ExtResource("1_0q52d")
+shader_parameter/sparkle_warm = null
+shader_parameter/sparkle_cool = null
+
+[resource]
+script = ExtResource("4_u5x86")
+ui_theme = ExtResource("6_p312d")
+primary_color = Color(0.16862746, 0.5411765, 0.9098039, 1)
+secondary_color = Color(1, 1, 1, 1)
+accent_color = Color(0.08627451, 0.60784316, 0.38431373, 1)
+surface_color = Color(0.92156863, 0.95686275, 0.9882353, 1)
+panel_color = Color(0.9764706, 0.9882353, 1, 1)
+text_color = Color(0.11372549, 0.20784314, 0.34117648, 1)
+text_muted_color = Color(0.3529412, 0.4627451, 0.5803922, 1)
+danger_color = Color(0.9411765, 0.32941177, 0.32941177, 1)
+border_color = Color(0.72156864, 0.8392157, 0.9411765, 1)
+pause_tint_color = Color(0.76, 0.88, 0.98, 0.22)
+transition_fill_color = Color(0.24, 0.35, 0.5, 1)
+transition_accent_color = Color(0.3372549, 0.8392157, 1, 1)
+showcase_ring_accent_color = Color(0.18039216, 0.8, 0.44313726, 1)
+showcase_stick_ring_color = Color(0.16862746, 0.5411765, 0.9098039, 1)
+background_texture = ExtResource("2_kcuun")
+background_shader = SubResource("ShaderMaterial_5o23h")
+default_transition = &"bubble_iris"
+transition_video_in = ExtResource("13_0hbhc")
+transition_video_out = ExtResource("14_ayaqm")
+transition_hold_texture = ExtResource("12_5o23h")
+bgm_stream = ExtResource("3_sqnqn")
+sfx_bank = ExtResource("5_w2dkk")
+circular_under_texture = ExtResource("5_jb676")
+circular_progress_texture = ExtResource("4_p312d")
+joystick_base_texture = ExtResource("7_iuxnw")
+joystick_knob_texture = ExtResource("8_kn8qd")
+emblem_texture = ExtResource("6_1a77e")
+divider_ornament_texture = ExtResource("7_kn8qd")

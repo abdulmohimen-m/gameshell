@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cr2lh0j7v1fva"
+
+[deps]
+
+files=["res://addons/game_shell/localization/translations.en.translation", "res://addons/game_shell/localization/translations.ar.translation", "res://addons/game_shell/localization/translations.es.translation", "res://addons/game_shell/localization/translations.ja.translation"]
+
+source_file="res://addons/game_shell/localization/translations.csv"
+dest_files=["res://addons/game_shell/localization/translations.en.translation", "res://addons/game_shell/localization/translations.ar.translation", "res://addons/game_shell/localization/translations.es.translation", "res://addons/game_shell/localization/translations.ja.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

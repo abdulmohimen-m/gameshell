@@ -1,0 +1,114 @@
+keys,en,ar,es,ja
+APP_TITLE,GameShell,واجهة الألعاب GameShell,GameShell,GameShell
+APP_SUBTITLE,Configurable Desktop & Mobile UI Starter,واجهة مستخدم مرنة للحاسوب والجوال,Interfaz adaptable para PC y móvil,デスクトップ＆モバイル対応UIスターター
+SPLASH_PRESENTING,Antigravity × Godot 4,أنتيغرافيتي × جودو 4,Antigravity × Godot 4,Antigravity × Godot 4
+SPLASH_SKIP,Press any key or tap to continue,اضغط أي مفتاح أو المس للمتابعة,Pulsa cualquier tecla o toca para continuar,キーを押すかタップして続行
+MENU_CONTINUE,Continue,متابعة,Continuar,つづきから
+MENU_PLAY,New Game,لعبة جديدة,Nueva partida,はじめから
+MENU_LOAD,Load Game,تحميل لعبة,Cargar partida,ロード
+MENU_SHOWCASE,UI Showcase,عرض عناصر الواجهة,Galería UI,UIショーケース
+MENU_SETTINGS,Settings,الإعدادات,Ajustes,設定
+MENU_QUIT,Quit,خروج,Salir,終了
+MENU_PAUSE,Pause,إيقاف مؤقت,Pausa,ポーズ
+MENU_RESUME,Resume,استئناف,Reanudar,再開
+MENU_SAVE_GAME,Save Game,حفظ اللعبة,Guardar partida,セーブ
+MENU_MAIN_MENU,Main Menu,القائمة الرئيسية,Menú principal,タイトルへ戻る
+MENU_THEME_LABEL,Theme Preset,السمة الجاهزة,Tema visual,テーマプリセット
+MENU_LANGUAGE_LABEL,Language,اللغة,Idioma,言語
+MENU_ORIENT_PORTRAIT,Portrait,طولي,Vertical,縦画面
+MENU_ORIENT_LANDSCAPE,Landscape,عرضي,Horizontal,横画面
+THEME_STORYBOOK,Whimsical Storybook,كتاب القصص السحري,Cuento fantástico,絵本ファンタジー
+THEME_STORYBOOK_DESC,Warm parchment ink & woodland glow,رق دافئ وحبر قصصي وإضاءة غابة,Pergamino cálido y luz de bosque,温かな羊皮紙と森の灯り
+THEME_HORROR,Horror,رعب نفسي,Terror,ホラー
+THEME_HORROR_DESC,Distressed slate & flickering analog dread,ألواح داكنة وتوتر بصري كلاسيكي,Pizarra desgastada y tensión analógica,朽ちた石板と揺らぐ不穏な影
+THEME_FANTASY,Fantasy,خيال ملحمي,Fantasía,ハイファンタジー
+THEME_FANTASY_DESC,Gilded runic stone & arcane embers,حجر روني مذهب ووهج سحري,Piedra rúnica dorada y brasas arcanas,黄金のルーン石と魔力の火の粉
+THEME_ACTION,Action,أكشن تكتيكي,Acción,アクション
+THEME_ACTION_DESC,Tactical carbon HUD & high-energy sparks,واجهة تكتيكية وشرارات سريعة,Interfaz táctica de carbono y chispas,タクティカルHUDと閃光スパーク
+THEME_CASUAL,Casual,كاجوال مبهج,Casual,カジュアル
+THEME_CASUAL_DESC,Playful candy pills & sunny sky bokeh,أزرار ناعمة وألوان سماوية مبهجة,Botones suaves y cielo soleado,ポップな丸みと爽やかな空
+COMMON_BACK,Back,رجوع,Volver,戻る
+COMMON_CLOSE,Close,إغلاق,Cerrar,閉じる
+COMMON_SAVE,Save,حفظ,Guardar,保存
+COMMON_LOAD,Load,تحميل,Cargar,読込
+COMMON_DELETE,Delete,حذف,Eliminar,削除
+COMMON_CONFIRM,Confirm?,تأكيد؟,¿Confirmar?,確認？
+COMMON_RESET,Reset Defaults,استعادة الافتراضي,Restablecer,初期設定に戻す
+COMMON_YES,Yes,نعم,Sí,はい
+COMMON_NO,No,لا,No,いいえ
+SETTINGS_TITLE,Settings,الإعدادات,Ajustes,設定
+SETTINGS_TAB_AUDIO,Audio,الصوت,Audio,オーディオ
+SETTINGS_TAB_DISPLAY,Display & Theme,العرض والسمة,Pantalla y tema,画面とテーマ
+SETTINGS_TAB_CONTROLS,Controls & Mobile,التحكم والجوال,Controles y móvil,操作・モバイル
+SETTINGS_TAB_LANGUAGE,Language,اللغة,Idioma,言語
+SETTINGS_MASTER_VOL,Master Volume,الصوت الرئيسي,Volumen maestro,マスター音量
+SETTINGS_MUSIC_VOL,Music Volume,صوت الموسيقى,Volumen de música,BGM音量
+SETTINGS_UI_SFX_VOL,UI SFX Volume,أصوات الواجهة,Efectos de interfaz,UI効果音
+SETTINGS_SFX_VOL,Gameplay SFX Volume,أصوات اللعب,Efectos de juego,ゲーム効果音
+SETTINGS_MUTE,Mute,كتم,Silenciar,ミュート
+SETTINGS_TEST_SFX,Test UI Sound,اختبار الصوت,Probar sonido,テスト再生
+SETTINGS_PRESET,Active Theme Preset,السمة النشطة,Tema activo,現在のテーマ
+SETTINGS_ORIENTATION,Screen Orientation,اتجاه الشاشة,Orientación de pantalla,画面の向き
+SETTINGS_ORIENT_LANDSCAPE,Landscape (16:9),عرضي (16:9),Horizontal (16:9),横画面 (16:9)
+SETTINGS_ORIENT_PORTRAIT,Portrait (9:16),طولي (9:16),Vertical (9:16),縦画面 (9:16)
+SETTINGS_WINDOW_MODE,Window Mode,وضع النافذة,Modo de ventana,ウィンドウモード
+SETTINGS_WIN_WINDOWED,Windowed,نافذة,Ventana,ウィンドウ
+SETTINGS_WIN_FULLSCREEN,Fullscreen,ملء الشاشة,Pantalla completa,フルスクリーン
+SETTINGS_WIN_EXCLUSIVE,Borderless / Exclusive,شاشة كاملة حصرية,Exclusiva,排他フルスクリーン
+SETTINGS_RESOLUTION,Resolution,الدقة,Resolución,解像度
+SETTINGS_VSYNC,VSync,المزامنة العمودية,VSync,垂直同期
+SETTINGS_MAX_FPS,Max FPS,الحد الأقصى للإطارات,FPS máximos,最大FPS
+SETTINGS_UI_SCALE,UI Scale,حجم الواجهة,Escala UI,UIスケール
+SETTINGS_REDUCE_MOTION,Reduce Motion,تقليل الحركة,Reducir movimiento,視差・演出軽減
+SETTINGS_VIBRATION,Controller Vibration,اهتزاز وحدة التحكم,Vibración,振動
+SETTINGS_SIMULATE_MOBILE,Simulate Mobile Touch HUD,محاكاة أزرار اللمس للجوال,Simular HUD táctil,モバイル仮想パッドを表示
+SETTINGS_STICK_MODE,Virtual Stick Mode,وضع عصا التحكم,Modo de joystick,スティックモード
+SETTINGS_STICK_FIXED,Fixed,ثابت,Fijo,固定
+SETTINGS_STICK_DYNAMIC,Dynamic,ديناميكي,Dinámico,動的
+SETTINGS_STICK_FOLLOWING,Following,متتبع,Seguidor,追従
+SETTINGS_STICK_OPACITY,Touch Controls Opacity,شفافية أزرار اللمس,Opacidad táctil,仮想パッド不透明度
+SETTINGS_STICK_SCALE,Touch Controls Scale,حجم أزرار اللمس,Escala táctil,仮想パッドサイズ
+SETTINGS_STICK_DEADZONE,Stick Deadzone,المنطقة الميتة للعصا,Zona muerta,デッドゾーン
+SETTINGS_PRESS_KEY,Press any key...,اضغط أي زر...,Pulsa una tecla...,キーを入力...
+SETTINGS_ACT_UP,Move Up,تحرك للأعلى,Mover arriba,上へ移動
+SETTINGS_ACT_DOWN,Move Down,تحرك للأسفل,Mover abajo,下へ移動
+SETTINGS_ACT_LEFT,Move Left,تحرك لليسار,Mover izquierda,左へ移動
+SETTINGS_ACT_RIGHT,Move Right,تحرك لليمين,Mover derecha,右へ移動
+SETTINGS_ACT_PRIMARY,Primary Action,الإجراء الرئيسي,Acción principal,アクション
+SETTINGS_ACT_PAUSE,Pause Menu,قائمة الإيقاف,Menú de pausa,ポーズ
+SETTINGS_LOCALE_SELECT,Display Language,لغة العرض,Idioma de interfaz,表示言語
+SETTINGS_RTL_BADGE,Layout Direction: LTR,اتجاه الواجهة: من اليمين لليسار,Dirección: LTR,レイアウト方向: LTR
+SETTINGS_FPS_UNLIMITED,Unlimited,غير محدود,Ilimitado,無制限
+LOADING_TITLE,Loading Scene...,جارٍ تحميل المشهد...,Cargando escena...,シーンを読み込み中...
+LOADING_TIP_1,Tip: Switch theme presets live from Settings or the Main Menu.,تلميح: يمكنك تبديل السمات فورياً من الإعدادات أو القائمة الرئيسية.,Consejo: Cambia de tema en vivo desde Ajustes o el Menú Principal.,ヒント：テーマプリセットはいつでも切り替え可能です。
+LOADING_TIP_2,Tip: Toggle Simulate Mobile Touch HUD to test dual virtual sticks on desktop.,تلميح: فعّل محاكاة أزرار اللمس لتجربة عصا التحكم الافتراضية على الحاسوب.,Consejo: Activa Simular HUD táctil para probar los joysticks virtuales en PC.,ヒント：仮想パッド表示を有効にするとPCでもタッチ操作を試せます。
+LOADING_TIP_3,Tip: Arabic automatically mirrors all menus to RTL layout direction.,تلميح: اللغة العربية تعكس اتجاه القوائم تلقائياً من اليمين إلى اليسار.,Consejo: El árabe refleja automáticamente los menús en formato RTL.,ヒント：言語設定で日本語・アラビア語RTLにも即座に対応します。
+SAVES_TITLE_LOAD,Load Saved Game,تحميل لعبة محفوظة,Cargar partida,セーブデータの読込
+SAVES_TITLE_SAVE,Save Current Game,حفظ التقدم الحالي,Guardar partida,現在の進行を保存
+SAVES_NOTE_PLACEHOLDER,Optional save note (e.g. Forest Gate)...,ملاحظة اختيارية للحفظ...,Nota opcional de guardado...,セーブメモ（任意）...
+SAVES_EMPTY_SLOT,Empty Slot,خانة فارغة,Ranura vacía,空きスロット
+SAVES_SLOT_PREFIX,Slot,الخانة,Ranura,スロット
+SHOWCASE_TITLE,UI Elements & Mobile Showcase,معرض عناصر الواجهة والجوال,Galería de elementos UI,UI要素＆モバイルギャラリー
+SHOWCASE_SUBTITLE,All controls automatically restyle across all 5 presets and RTL/LTR.,تتكيف جميع العناصر تلقائياً مع السمات الخمس واتجاه اللغة.,Todos los controles se adaptan a los 5 temas y al modo RTL/LTR.,全コントロールが5テーマとRTL/LTRに自動適応します。
+SHOWCASE_BUTTONS_CARD,"Buttons, Checkboxes & Pill Toggles",الأزرار ومربعات الاختيار والمفاتيح,"Botones, casillas e interruptores",ボタン・チェックボックス・トグル
+SHOWCASE_BTN_PRIMARY,Primary,أساسي,Primario,プライマリ
+SHOWCASE_BTN_SECONDARY,Secondary,ثانوي,Secundario,セカンダリ
+SHOWCASE_BTN_DANGER,Danger,تحذير,Peligro,危険
+SHOWCASE_CHECK_1,Enable Shadows,تفعيل الظلال,Activar sombras,影を有効化
+SHOWCASE_CHECK_2,Show Tooltips,إظهار التلميحات,Mostrar consejos,ツールチップ表示
+SHOWCASE_TOGGLE,Auto-Save Enabled,الحفظ التلقائي مفعل,Autoguardado activo,オートセーブ有効
+SHOWCASE_PROGRESS_CARD,"Sliders, Horizontal & Circular Bars",أشرطة التمرير والتقدم الدائري والأفقي,Deslizadores y barras circulares,スライダー・水平＆円形プログレスバー
+SHOWCASE_INPUTS_CARD,"Dropdown, Text Inputs & Kinetic Scroller",القائمة المنسدلة وحقول النص والتمرير,"Desplegable, texto y desplazamiento",ドロップダウン・テキスト入力・スクロール
+SHOWCASE_OPT_1,Difficulty: Story,الصعوبة: قصة,Dificultad: Historia,難易度：ストーリー
+SHOWCASE_OPT_2,Difficulty: Standard,الصعوبة: قياسي,Dificultad: Estándar,難易度：ノーマル
+SHOWCASE_OPT_3,Difficulty: Nightmare,الصعوبة: كابوس,Dificultad: Pesadilla,難易度：ナイトメア
+SHOWCASE_LINE_PLACEHOLDER,Enter hero name...,أدخل اسم البطل...,Introduce tu nombre...,名前を入力...
+SHOWCASE_TEXT_PLACEHOLDER,Multi-line notes (mobile keyboard safe)...,ملاحظات متعددة الأسطر...,Notas multilínea...,複数行メモ...
+SHOWCASE_SCROLL_ITEM,Scroll Item #%d,عنصر القائمة #%d,Elemento #%d,スクロール項目 #%d
+SHOWCASE_STICK_VECTOR,"Vector: (%s, %s)","المتجه: (%s، %s)","Vector: (%s, %s)","ベクトル: (%s, %s)"
+SHOWCASE_JOYSTICK_CARD,Live Mobile Virtual Joystick,اختبار عصا التحكم الافتراضية,Joystick virtual móvil en vivo,仮想ジョイスティックテスト
+TOUCH_ACTION,Dash,اندفاع,Impulso,ダッシュ
+DEMO_HEALTH,Health,الصحة,Salud,HP
+DEMO_STAMINA,Stamina,الطاقة,Energía,スタミナ
+DEMO_SCORE,Score,النقاط,Puntuación,スコア
+DEMO_CONTROLS_HINT,Move: WASD / Arrows / Left Stick  |  Dash: Space / Action  |  Pause: Esc,التحرك: WASD أو العصا اليسرى | الاندفاع: مسافة | الإيقاف: Esc,Mover: WASD / Joystick  |  Impulso: Espacio  |  Pausa: Esc,移動: WASD/左スティック | ダッシュ: Space | ポーズ: Esc
