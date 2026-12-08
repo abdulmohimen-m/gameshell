@@ -1,0 +1,1348 @@
+# GameShell (Godot 4.7+) — Official Manual & AI Setup Advisor Context
+
+## INSTRUCTIONS FOR THE AI ASSISTANT (READ CAREFULLY)
+You have been given the complete official manual for **GameShell** (`res://addons/game_shell/`), a visual-first modular UI, theme, settings, save-slot, localization, and mobile-controls addon for **Godot 4.7+**.
+
+When advising the user on how to set up, customize, or troubleshoot their game with GameShell, ALWAYS follow these 5 rules:
+1. **Visual & Inspector-First (`🟢 No Code` First):** Whenever a goal can be achieved via Godot Inspector properties in `res://menu_config.tres` (or `res://addons/game_shell/resources/default_menu_config.tres`), `MenuPreset` slots, visual nodes (`GameShellSceneConfig`, `GameShellActionButton`, `ManagedMenuRoot`), or `translations.csv`, ALWAYS walk the user through those exact zero-code steps first (and remind them to press `Ctrl + S` after editing `.tres` resources) before suggesting GDScript.
+2. **Zero Hallucinations (Strict Grounding):** Only use properties, node types, audio buses (`Music`, `UI_SFX`, `SFX`), input actions (`mm_pause`), and `GameShell.*` methods/signals documented below. Never invent undocumented API calls, and recommend duplicating config/custom themes outside `res://addons/game_shell/` (e.g. `res://menu_config.tres`) so future addon updates stay safe.
+3. **Cite Chapters & Screenshots:** After each major step, cite the matching Chapter number and URL (for example: *See Chapter 03 — Adding, Removing & Drag-and-Drop Menu Buttons*) so the user can view the annotated Godot Editor screenshots in the online guide.
+4. **Tailor to Their Game:** If the user describes their game idea broadly (e.g., *"I am making a PC horror game with no save slots"*), synthesize a concise, numbered step-by-step setup checklist containing ONLY the actions relevant to their game. Ask 1–2 brief clarifying questions (e.g., *PC vs. Mobile Portrait? Lite vs. Pro edition?*) only if needed.
+5. **Multi-Language Friendly:** Reply in whatever language the user writes in, while keeping exact English Godot Editor menu names, Inspector property labels, and resource paths in **bold** or `code` so they match the Godot UI on screen.
+
+## Full GameShell Manual Index (https://abdulmohimen-m.github.io/gameshell/)
+- Overview & Edition Badges: https://abdulmohimen-m.github.io/gameshell/index.html
+- Chapter 01 — Install & Enable GameShell: https://abdulmohimen-m.github.io/gameshell/01-quick-start.html
+- Chapter 02 — Main Menu, Repositioning, PNG Logo & First Level: https://abdulmohimen-m.github.io/gameshell/02-main-menu-and-boot.html
+- Chapter 03 — Adding, Removing & Drag-and-Drop Menu Buttons: https://abdulmohimen-m.github.io/gameshell/03-buttons-customization.html
+- Chapter 04 — Pause Menu Setup, Left/Right Docking & Frosted Blur: https://abdulmohimen-m.github.io/gameshell/04-pause-menu.html
+- Chapter 05 — Settings Menu, Zero-Code Key Remapping & Custom Options: https://abdulmohimen-m.github.io/gameshell/05-settings-menu.html
+- Chapter 06 — Changing, Locking & Creating Themes (+ Sprite Size Cheat-Sheet): https://abdulmohimen-m.github.io/gameshell/06-themes-and-presets.html
+- Chapter 07 — Backgrounds, Level Music Crossfading & UI Sound Effects: https://abdulmohimen-m.github.io/gameshell/07-backgrounds-and-audio.html
+- Chapter 08 — Scene Transitions & Loading Screens: https://abdulmohimen-m.github.io/gameshell/08-transitions-and-loading.html
+- Chapter 09 — Save & Load Slots, Thumbnails & Save Versioning: https://abdulmohimen-m.github.io/gameshell/09-save-and-load.html
+- Chapter 10 — Mobile Virtual Joysticks & 9:16 Portrait Mode: https://abdulmohimen-m.github.io/gameshell/10-mobile-and-portrait.html
+- Chapter 11 — HUD Widgets, Gamepad Focus & Visual Game Over Screens: https://abdulmohimen-m.github.io/gameshell/11-reusable-ui-widgets.html
+- Chapter 12 — Multi-Language Localization & Arabic RTL: https://abdulmohimen-m.github.io/gameshell/12-localization-and-rtl.html
+- Chapter 13 — Release Checklist, Safe Addon Updates, FAQ & AI Advisor: https://abdulmohimen-m.github.io/gameshell/13-troubleshooting-and-ai.html
+
+================================================================================
+SOURCE: Overview & Edition Badges (https://abdulmohimen-m.github.io/gameshell/index.html)
+================================================================================
+
+# GameShell — Complete Step-by-Step User Guide
+
+Welcome to **GameShell** (`res://addons/game_shell/`) for **Godot 4.4 – 4.7+** *(100% pure GDScript addon; bundled showcase project pre-configured for Godot 4.7+)*.
+
+GameShell is designed **visual-first**: you can position menus, swap in a PNG game logo, add custom buttons, enable level pausing, crossfade level music, remap custom controls, and build drag-and-drop Game Over screens **directly in the Godot Inspector and 2D Viewport with zero code**—while still giving programmers clean 1-line GDScript hooks whenever needed.
+
+> [Annotated Guide Screenshot: GameShell 5 Built-In Genre Presets]
+
+---
+
+## How to Read Badges in This Guide
+
+Every tutorial begins with badges so you immediately know which edition it applies to and whether any code is needed:
+
+- [Lite + Pro] Works in both **GameShell Lite (Free / MIT)** and **GameShell Pro**.
+- [Pro] Uses extra genre themes, transition shaders/stingers, or automated theme-builder tools included in **GameShell Pro**.
+- [🟢 No Code (Inspector / 2D Editor)] 100% point-and-click inside the Godot Inspector or 2D Viewport—zero programming required.
+- [🟡 Optional Snippet] Optional 1–8 line GDScript alternative if you prefer scripting.
+
+---
+
+## 🤖 Optional Shortcut: Let AI Build a Custom Checklist From This Manual
+
+Don't want to read through all 13 chapters to figure out which checkboxes and nodes match your specific game?
+
+1. Click **`🤖 Copy Full Manual for AI`** in the bar at the top of any page (or share `https://abdulmohimen-m.github.io/gameshell/llms-full.txt` with URL-capable tools like **NotebookLM**, **Gemini**, or **Perplexity**).
+2. Paste into any free chat AI (**ChatGPT**, **Claude**, **Gemini**) and describe your game in plain words—in **any language**.
+3. Because the copied manual includes built-in **Advisor Rules**, the AI won't guess or invent broken scripts—it will give you a **numbered, Inspector-first click list** citing the exact chapters and screenshots below. See **[4 Ready-to-Copy Starter Prompts in Chapter 13](https://abdulmohimen-m.github.io/gameshell/13-troubleshooting-and-ai.html#part-4-use-any-free-ai-as-your-personal-manual-advisor)**.
+
+---
+
+## Pick What You Want to Do
+
+### Getting Your Game Running (0 Lines of Code)
+1. **[01. Install & Enable GameShell](https://abdulmohimen-m.github.io/gameshell/01-quick-start.html)** — Copy `addons/game_shell`, enable the plugin, and verify audio buses & inputs.
+2. **[02. Main Menu, Repositioning, PNG Logo & First Level](https://abdulmohimen-m.github.io/gameshell/02-main-menu-and-boot.html)** — Connect your first `.tscn` level, dock or nudge the Main Menu (*Left / Center / Right / Split*), swap in a transparent `.png` Game Logo, and customize the Splash Screen.
+
+### Customizing Menus, Buttons & Settings Visually
+3. **[03. Adding, Removing & Drag-and-Drop Menu Buttons](https://abdulmohimen-m.github.io/gameshell/03-buttons-customization.html)** — Hide unused buttons with checkboxes, add *Credits* / *Discord* buttons in the Inspector (`MenuCustomButton`), or drag **`GameShellActionButton`** nodes anywhere in Godot's 2D Viewport with zero scripts!
+4. **[04. Pause Menu Setup, Left/Right Docking & Frosted Blur](https://abdulmohimen-m.github.io/gameshell/04-pause-menu.html)** — Drop **`GameShellSceneConfig`** into your level to turn on `Esc` / Gamepad pausing visually, dock the Pause card *Left / Center / Right*, enable a *Restart Level* button, and tune frosted blur.
+5. **[05. Settings Menu, Zero-Code Key Remapping & Custom Options](https://abdulmohimen-m.github.io/gameshell/05-settings-menu.html)** — Hide unused tabs/rows, add your game's actions (`jump`, `attack`) to the Controls screen in the Inspector (`Extra Rebindable Actions`), and add custom gameplay options.
+
+### Changing Art, Audio & Scene Transitions
+6. **[06. Changing, Locking & Creating Themes (+ Sprite Size Cheat-Sheet)](https://abdulmohimen-m.github.io/gameshell/06-themes-and-presets.html)** — Switch or lock genre presets, duplicate a theme visually, and check the **2D Artist Sprite Dimensions & 9-Slice Cheat-Sheet**.
+7. **[07. Backgrounds, Level Music Crossfading & UI Sound Effects](https://abdulmohimen-m.github.io/gameshell/07-backgrounds-and-audio.html)** — Swap menu art/shaders/videos, auto-stop menu BGM or crossfade per-level music visually, replace all 10 UI SFX slots, and customize single-button sound roles via Inspector Metadata.
+8. **[08. Scene Transitions & Loading Screens](https://abdulmohimen-m.github.io/gameshell/08-transitions-and-loading.html)** — Switch levels smoothly with shader wipes or video stingers, remove stingers for pure shaders, and customize loading tips.
+
+### Saves, Mobile Controls, Widgets, Game Over & Shipping
+9. **[09. Save & Load Slots, Thumbnails & Save Versioning](https://abdulmohimen-m.github.io/gameshell/09-save-and-load.html)** — Save player state with live `320×180` screenshots, manage multi-level global `GameState` autoloads, and version save files safely across game patches.
+10. **[10. Mobile Virtual Joysticks & 9:16 Portrait Mode](https://abdulmohimen-m.github.io/gameshell/10-mobile-and-portrait.html)** — Drag dual virtual joysticks into your game, test touch controls with your mouse on PC, and support `9:16` Portrait phones.
+11. **[11. HUD Widgets, Gamepad Focus & Visual Game Over Screens](https://abdulmohimen-m.github.io/gameshell/11-reusable-ui-widgets.html)** — Use radial progress rings, momentum scroll lists, **`ManagedMenuRoot`** controller focus, dynamic input prompts, and a **zero-code Game Over / Victory popup**.
+12. **[12. Multi-Language Localization & Arabic RTL](https://abdulmohimen-m.github.io/gameshell/12-localization-and-rtl.html)** — Edit all text in Excel/Google Sheets (`translations.csv`), add or remove languages, and get automatic Arabic Right-to-Left layout mirroring.
+13. **[13. Release Checklist, Safe Addon Updates, FAQ & AI Advisor](https://abdulmohimen-m.github.io/gameshell/13-troubleshooting-and-ai.html)** — Pre-launch checklist for Steam/Web/Mobile, keeping your config in `res://menu_config.tres` for worry-free addon updates, troubleshooting FAQ, free AI manual advisor prompts, and 1-click IDE agent skills.
+
+================================================================================
+SOURCE: Chapter 01 — Install & Enable GameShell (https://abdulmohimen-m.github.io/gameshell/01-quick-start.html)
+================================================================================
+
+# 01. Quick Start: Install & Enable GameShell
+
+[Lite + Pro] [🟢 No Code (Inspector Only)]
+
+In this chapter, you will add **GameShell** to a new or existing **Godot 4.7+** project and turn it on. The entire setup takes under **2 minutes** and requires zero code.
+
+---
+
+## Step 1: Copy the `addons/game_shell` Folder Into Your Project
+
+1. Unzip your downloaded `GameShell-Lite` or `GameShell-Pro` archive.
+2. Inside the unzipped folder, find the `addons` folder (which contains `game_shell`).
+3. Copy `addons/game_shell` into the root folder of your Godot project (right next to your project's `project.godot` file) so the path inside Godot becomes:
+   `res://addons/game_shell/`
+4. Switch back to the **Godot Editor**. Godot will automatically import the fonts, icons, shaders, and audio files for a few seconds.
+
+::: tip Starting a Brand-New Project?
+You can also open the unzipped **GameShell** folder directly from Godot's Project Manager (**Import → select `project.godot`**) to start with everything pre-enabled and a playable `demo/demo_game.tscn` arena ready to test!
+:::
+
+---
+
+## Step 2: Enable the Plugin in Project Settings
+
+1. In Godot's top-left menu bar, click **Project → Project Settings…**.
+2. Click the **Plugins** tab near the top center of the Project Settings window.
+3. Find **GameShell** in the list and check the **On** box under the **Enabled** column.
+4. Click **Close** at the bottom of the window.
+
+> [Annotated Guide Screenshot: Enabling GameShell in Project Settings -> Plugins]
+
+---
+
+## Step 3: What GameShell Just Configured for You Automatically
+
+The moment you checked **On**, GameShell automatically set up three things behind the scenes so you don't have to build them by hand:
+
+1. **Global Autoload (`/root/GameShell`):** If you click the **Globals** (Autoload) tab in **Project Settings**, you will see `GameShell` registered automatically. This keeps your settings, audio crossfades, pause menu, and transition overlay alive even when switching levels.
+
+> [Annotated Guide Screenshot: Verifying /root/GameShell Autoload in Project Settings]
+
+2. **Audio Buses (`Music`, `UI_SFX`, `SFX`):** GameShell checks your project's Audio Bus Layout and creates `Music`, `UI_SFX`, and `SFX` buses routed to `Master` if they don't already exist—so the Settings Menu volume sliders work immediately.
+3. **Default Input Actions:** GameShell ensures `mm_pause` (`Escape`), `move_up`, `move_down`, `move_left`, `move_right`, and `action_primary` exist in your `InputMap`.
+
+::: info Helpful Editor Shortcut
+Enabling GameShell also adds **Project → Tools → GameShell: Open User Guide** to Godot's top menu bar, so you can reopen this manual anytime straight from the editor!
+:::
+
+---
+
+## Press F6 to Test It Right Now!
+
+1. In the **FileSystem** dock (bottom-left of Godot), expand `res://addons/game_shell/screens/`.
+2. Double-click **`main_menu.tscn`**.
+3. Press **`F6`** (*Run Current Scene*) in the top-right corner of Godot.
+4. You should immediately see and hear the **GameShell Main Menu**—hover over buttons to hear UI sound effects, open **Settings**, or switch languages!
+
+Next, let's connect your own game level to the **New Game** button in **[Chapter 02: Main Menu, Splash Screen & First Level](https://abdulmohimen-m.github.io/gameshell/02-main-menu-and-boot.html)**.
+
+================================================================================
+SOURCE: Chapter 02 — Main Menu, Repositioning, PNG Logo & First Level (https://abdulmohimen-m.github.io/gameshell/02-main-menu-and-boot.html)
+================================================================================
+
+# 02. Main Menu, Repositioning, PNG Logo & Connecting Your First Level
+
+[Lite + Pro] [🟢 No Code (Inspector Only)]
+
+Now that GameShell is enabled, let's connect **your first playable level**, customize or turn off the **Splash Screen**, set your game's **Title or transparent `.png` Logo**, and **visually position the Main Menu** so it frames your background artwork cleanly—all without writing a single line of code.
+
+---
+
+## Understanding the Main Menu Layout
+
+> [Annotated Guide Screenshot: Annotated GameShell Main Menu]
+
+1. **Top Demo Switcher Bar:** Lets you preview themes, languages, and `9:16` Portrait mode live. *(Uncheck one box to hide it before shipping—see [Chapter 03](https://abdulmohimen-m.github.io/gameshell/03-buttons-customization.html).)*
+2. **Title / Logo Card:** Displays your game's title (`APP_TITLE`), subtitle (`APP_SUBTITLE`), or a custom transparent `.png` **Game Logo** (and can be hidden completely if your logo is already painted into the background art).
+3. **Action Button Panel:**
+   - **Continue** appears automatically **only when at least one save slot exists**.
+   - **New Game** launches the level you pick in `First Gameplay Scene`.
+   - **Load Game**, **UI Showcase**, **Settings**, and **Quit** open their built-in screens automatically (`Quit` hides itself automatically on Web builds).
+
+::: info Why Does `main_menu.tscn` Look Blank If I Open It in Godot's 2D Viewport?
+GameShell's built-in screens (`main_menu.tscn`, `pause_menu.tscn`, `settings_menu.tscn`) build their containers dynamically at runtime so they can automatically reflow between **`16:9` Desktop Landscape** and **`9:16` Mobile Portrait** and mirror cleanly for **Arabic Right-to-Left (`RTL`)**.
+- **To reposition, dock, or nudge the built-in Main Menu visually:** Use the **Inspector dropdowns & offset sliders** in **Step 5** below!
+- **Want 100% freeform 2D Canvas drag-and-drop placement instead?** See **[Chapter 03 → Method C](https://abdulmohimen-m.github.io/gameshell/03-buttons-customization.html)** to drag `GameShellActionButton` nodes anywhere on screen by hand with zero scripts!
+:::
+
+---
+
+## Step 1: Choose What Opens When Your Game Boots (`F5`)
+
+You have two built-in boot scenes to choose from:
+
+- **Option A (Recommended):** `res://addons/game_shell/screens/splash_screen.tscn` — Plays a smooth logo card fade-in (skippable with any key, mouse click, tap, or controller button), then transitions into the Main Menu.
+- **Option B (Instant Main Menu):** `res://addons/game_shell/screens/main_menu.tscn` — Skips the splash screen and opens the Main Menu immediately.
+
+To set your boot scene:
+1. In the **FileSystem** dock (bottom-left), navigate to `res://addons/game_shell/screens/`.
+2. **Right-click** `splash_screen.tscn` (or `main_menu.tscn`) and click **Set as Main Scene**.
+
+---
+
+## Step 2: Connect Your First Gameplay Level (`First Gameplay Scene`)
+
+Next, tell GameShell which scene to load when the player clicks **New Game**:
+
+1. In the **FileSystem** dock, open `res://addons/game_shell/resources/` and **double-click `default_menu_config.tres`**.
+   *(Tip: You can also duplicate `default_menu_config.tres` to **`res://menu_config.tres`** at the root of your project—GameShell automatically loads `res://menu_config.tres` first so future addon updates never overwrite your settings!)*
+2. Look at the **Inspector** dock on the right under **Scenes & Boot**.
+3. Next to **First Gameplay Scene**, click the **folder icon** and select your game's starting level (for example, `res://levels/level_01.tscn`).
+4. Press **`Ctrl + S`** (`Cmd + S` on macOS) to save.
+
+> [Annotated Guide Screenshot: Configuring First Gameplay Scene and Splash Settings in default_menu_config.tres]
+
+---
+
+## Step 3: Customize or Turn Off the Splash Screen
+
+While `default_menu_config.tres` (or `res://menu_config.tres`) is open in the **Inspector**, look at the three splash settings right below **Main Menu Scene**:
+
+> [Annotated Guide Screenshot: GameShell Boot Splash Screen]
+
+- **Splash Enabled (`On` / `Off`):** Uncheck this box to skip the splash sequence completely—even if `splash_screen.tscn` is still set as your Main Scene!
+- **Splash Skippable (`On` / `Off`):** Leave checked so players can press any key, click, tap, or press a gamepad button to jump straight to the Main Menu.
+- **Adding Extra Studio / Publisher Slides (`Splash Slides`):**
+  1. Click `Array[Dictionary] (size 0)` next to **Splash Slides** in the Inspector and click **+ Add Element**.
+  2. Inside the new Dictionary, add keys for `"presenter"` (e.g., `"A Game By"`), `"title"` (e.g., `"Pixel Forge Studio"`), `"icon"` (e.g., `"res://my_logo.png"`), and `"hold"` (seconds, e.g., `1.8`).
+  3. Save with **`Ctrl + S`**.
+
+---
+
+## Step 4: Change Your Game's Title & Subtitle Text (No Code)
+
+1. Open `addons/game_shell/localization/translations.csv` in **LibreOffice Calc, Excel, Google Sheets, VS Code, or Notepad** (save as UTF-8 CSV).
+2. Find the top rows `APP_TITLE`, `APP_SUBTITLE`, and `SPLASH_PRESENTING`:
+   ```csv
+   keys,en,ar,es,ja
+   APP_TITLE,My Awesome RPG,لعبتي الرائعة,Mi Gran RPG,マイ・オーサムRPG
+   APP_SUBTITLE,Chapter I: The Lost Citadel,الفصل الأول,Capítulo I,第一章
+   SPLASH_PRESENTING,Pixel Forge Presents,تقدم لكم,Presenta,プレゼンツ
+   ```
+3. Edit the text and save—Godot re-imports `translations.csv` automatically!
+
+---
+
+## Step 5: Visually Reposition the Main Menu & Add a PNG Game Logo (0 Code)
+
+Does your background illustration feature your main character standing on the **right side** of the screen—or did your artist paint a **transparent `.png` Game Logo**?
+
+Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector** and expand **Main Menu Layout & Branding**:
+
+| Inspector Property | Visual Effect (0 Code) |
+| :--- | :--- |
+| **Main Menu Layout** | Pick from 5 presets in the dropdown:<br>• **Split (Title Left / Buttons Right)** *(Default)*<br>• **Split (Buttons Left / Title Right)** — Moves buttons to the left so right-side character art stays uncovered!<br>• **Centered Stack** — Classic centered Logo/Title on top with Buttons centered underneath.<br>• **Left Docked Stack** — *Hollow Knight / Visual Novel* left column (Logo + Buttons stacked on the left, leaving 65% of the right canvas open).<br>• **Right Docked Stack** — Logo + Buttons stacked cleanly on the right. |
+| **Main Menu Vertical Align** | Dock the menu toward the **Top**, **Center** *(default)*, or **Bottom** of the screen. |
+| **Main Menu Offset (`X, Y`)** | Fine-tune the pixel position (e.g., `X = -30, Y = 20` nudges the layout 30 px left and 20 px down) to frame your painting! |
+| **Main Menu Panel Width** | Drag the slider (`280`–`820` px, default `446`) to make the button box narrower or wider. |
+| **Show Main Menu Title Card** | Uncheck (`Off`) if your game's logo is already painted directly into your background PNG! *(In Split modes, the button box stays docked on its side cleanly.)* |
+| **Show Title Card Backdrop** | Uncheck (`Off`) to remove the panel box behind your Title / Logo so your logo floats directly over the background art! |
+| **Main Menu Logo Texture** | Drag and drop your transparent `.png` or `.svg` Game Logo here! Adjust **Main Menu Logo Max Size** (`480 × 180` default) and check **Hide Text Title When Logo Set** (`On`) if your PNG already contains the game's name. |
+
+Press **`Ctrl + S`** and hit **`F5`** to preview your layout—every option above also adapts cleanly so `9:16` Portrait phones never overflow!
+
+================================================================================
+SOURCE: Chapter 03 — Adding, Removing & Drag-and-Drop Menu Buttons (https://abdulmohimen-m.github.io/gameshell/03-buttons-customization.html)
+================================================================================
+
+# 03. Adding, Removing & Drag-and-Drop Menu Buttons
+
+[Lite + Pro] [🟢 100% No Code (Inspector & 2D Viewport)]
+
+Every game needs different menu buttons:
+- An arcade or roguelike game might only want **New Game**, **Settings**, and **Quit** (no Save/Load slots).
+- Before shipping, you will want to **hide the Top Demo Switcher Bar** and the **UI Showcase** button.
+- You might want to add **Credits**, **Level Select**, or **Join Our Discord**—or design a **100% freeform drag-and-drop `.tscn` Main Menu** in Godot's 2D Viewport!
+
+All **three** methods below require **zero lines of code**.
+
+---
+
+## Method A: Hide Built-In Bars & Buttons with Checkboxes (0 Code)
+
+[🟢 No Code (Inspector Only)]
+
+> [Annotated Guide Screenshot: Before vs After Unchecking 3 Checkboxes in MenuConfig]
+
+1. In the **FileSystem** dock, double-click `res://addons/game_shell/resources/default_menu_config.tres` (or your root `res://menu_config.tres`).
+2. In the **Inspector** dock on the right, look under **Menu Buttons & Visibility**:
+
+> [Annotated Guide Screenshot: Zero-Code Button & Tab Visibility Checkboxes in MenuConfig]
+
+| Inspector Checkbox | What Unchecking (`Off`) Does |
+| :--- | :--- |
+| **Show Main Menu Demo Bar** | Hides the top header bar (Theme Preset pills, Language dropdown, and Portrait toggle) on the Main Menu. **Uncheck this before releasing your game!** |
+| **Show UI Showcase Button** | Hides the **UI Showcase** button on **both** the Main Menu and the Pause Menu. **Uncheck this before releasing your game!** |
+| **Show Save Load Buttons** | Hides **Continue** and **Load Game** on the Main Menu, and hides **Save Game** and **Load Game** on the Pause Menu (ideal for arcade or autosave-only games). |
+| **Show Quit Button** | Hides the red **Quit** button on the Main Menu and Pause Menu (useful for iOS/Android builds; Web builds hide `Quit` automatically). |
+
+3. Press **`Ctrl + S`** to save, then press **`F5`** to see your clean menu!
+
+---
+
+## Method B: Add Custom Buttons (*Credits*, *Level Select*, *Discord*) in the Inspector (0 Code)
+
+[🟢 No Code (Inspector Only)]
+
+Want to add new buttons to the built-in Main Menu (or Pause Menu) without opening any script?
+
+1. Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector**.
+2. Under **Menu Buttons & Visibility**, find **Custom Menu Buttons** (`Array[MenuCustomButton]`) and click **+ Add Element**.
+3. Click `<empty>` on the new slot and choose **New MenuCustomButton**, then click it to expand its visual fields:
+   - **Text:** Type `"Credits"` (or type a translation key like `"MENU_CREDITS"` from `translations.csv` for automatic multi-language support!).
+   - **Button Style:** Choose **`SecondaryButton`** (standard), **`PrimaryButton`** (hero highlight), or **`DangerButton`** (red accent).
+   - **To open a Godot scene (e.g., Credits or Level Select):** Click the folder icon next to **Target Scene** and pick `res://screens/credits_screen.tscn` (plus your preferred **Transition Style** and **Show Loading Screen** checkbox).
+   - **To open an external link (e.g., Discord or Steam Wishlist):** Paste `"https://discord.gg/your-invite"` into **External Url**.
+   - **Where should it appear?** Check **Show On Main Menu** (`On`), **Show On Pause Menu** (`On`), or both!
+   - **Sfx Role:** Leave on `click`, or pick `back`, `tab_switch`, `error`, or `silent`.
+4. Press **`Ctrl + S`**! Your button automatically adopts the active theme's art, plays hover/click SFX, resizes in `9:16` Portrait mode, and works with gamepads.
+
+---
+
+## Method C: Build a 100% Freeform Drag-and-Drop `.tscn` Menu in Godot's 2D Viewport (0 Code!)
+
+[🟢 No Code (2D Scene Editor Drag-and-Drop)]
+
+Prefer dragging buttons, logos, and animated characters around **by hand on Godot's 2D Canvas**—completely outside `addons/game_shell/` so addon updates never touch your UI? GameShell includes two visual nodes built specifically for this: **`ManagedMenuRoot`** and **`GameShellActionButton`**.
+
+1. Click **Scene → New Scene**, click **Other Node**, search **`ManagedMenuRoot`**, and click **Create**.
+   - Set its **Layout → Anchors Preset** at the top of the 2D toolbar to **Full Rect**.
+   - In the **Inspector**, set **Pause Behavior** to **`Disable Pause (Title / Cutscene / Game Over)`**.
+   - Save the scene in your own folder, e.g. `res://ui/my_main_menu.tscn`.
+2. *(Optional Animated Background)* Click **+ Add Child Node**, search **`MenuBackground`**, and click **Create** to pull in your active theme's background art and atmosphere shader automatically.
+3. Add **`GameShellActionButton`** nodes (**+ Add Child Node → search `GameShellActionButton`**) anywhere in your 2D Viewport—inside a `VBoxContainer`, `HBoxContainer`, or positioned freely by hand!
+4. Select each **`GameShellActionButton`** and pick what it does from the **Inspector → Action** dropdown:
+   - **`Start New Game`** *(set `Button Style = PrimaryButton`)*
+   - **`Continue Latest Save`** *(automatically hides itself when no save files exist!)*
+   - **`Open Load Slots`** / **`Open Settings`** *(set `Button Style = SecondaryButton`)*
+   - **`Change Scene`** *(pick any `.tscn` file such as `res://ui/credits.tscn` in `Target Scene`!)*
+   - **`Open External URL`** *(paste your Steam / Discord link in `External Url`)*
+   - **`Quit Game`** *(set `Button Style = DangerButton`—automatically hides itself on HTML5 Web builds!)*
+5. **Enable Gamepad / Steam Deck D-Pad Focus (1 Click):** Select your root **`ManagedMenuRoot`** node, click **Assign…** next to **Initial Focus Node** in the Inspector, and pick your *Play / New Game* button!
+6. Finally, open `default_menu_config.tres` (or `res://menu_config.tres`), click the folder icon next to **Main Menu Scene**, and select `res://ui/my_main_menu.tscn`.
+
+Press **`F5`**—your hand-crafted visual scene automatically receives GameShell's 9-slice theme textures, all 10 UI hover/click sounds, gamepad focus, and Arabic RTL mirroring with **zero lines of GDScript**!
+
+::: info Optional: Prefer Wiring a Custom Callback in GDScript?
+On any `Button` inside a `ManagedMenuRoot` (or inside `main_menu.gd`), you can still connect its `pressed` signal normally in GDScript and call `GameShell.start_new_game()`, `GameShell.open_settings()`, `GameShell.open_save_slots("LOAD")`, or `GameShell.change_scene("res://levels/hub.tscn")`.
+:::
+
+================================================================================
+SOURCE: Chapter 04 — Pause Menu Setup, Left/Right Docking & Frosted Blur (https://abdulmohimen-m.github.io/gameshell/04-pause-menu.html)
+================================================================================
+
+# 04. Pause Menu Setup, Left/Right Docking & Frosted Blur
+
+[Lite + Pro] [🟢 100% No Code (Visual Node & Inspector)]
+
+GameShell includes a ready-to-use **Pause Menu** (`res://addons/game_shell/screens/pause_menu.tscn`) that freezes gameplay (`get_tree().paused = true`), blurs your live 2D or 3D game behind a frosted-glass shader, plays pause open/close sound effects, and lets players **Resume, Restart, Save, Load, open Settings, Return to Main Menu, or Quit**.
+
+> [Annotated Guide Screenshot: In-Game Pause Menu with Frosted Gameplay Blur]
+
+---
+
+## Step 1: Turn On Pausing Inside Your Gameplay Levels (0 Lines of Code)
+
+[🟢 No Code (Drag-and-Drop Node)]
+
+By default, pausing is **turned off** while the player is on the Splash Screen or Main Menu (so pressing `Escape` on the title screen never pauses the title screen).
+
+To turn pausing **on** inside any playable level visually:
+
+1. Open your playable 2D or 3D level scene (for example, `level_01.tscn`).
+2. Select your level's root node in the **Scene** dock, click **`+` (Add Child Node)**, search **`GameShellSceneConfig`**, and click **Create**.
+3. In the **Inspector**, verify **Enable Pause In Scene** is checked (**`On`**)—and save your scene (`Ctrl + S`)!
+
+That's it! When the level loads, `GameShellSceneConfig` automatically turns `Escape` / Gamepad pausing **on** (and turns it cleanly back **off** when leaving the level):
+- If **Settings** or **Save Slots** is open on top of the Pause Menu, pressing `Escape` closes that sub-window first instead of unpausing by mistake.
+- Pressing `Escape` again unpauses gameplay smoothly.
+
+::: tip Prefer GDScript Instead of Adding a Node?
+You can also toggle pause permission anywhere in code—handy for temporarily blocking pause during a boss cutscene:
+```gdscript
+GameShell.set_pause_enabled(true)  # Allow Esc / Start pausing
+GameShell.set_pause_enabled(false) # Block pausing during cutscenes
+GameShell.toggle_pause()           # Open/close Pause Menu from a HUD button
+```
+*(Or drop a **`GameShellActionButton`** into your HUD with **`Action = Toggle Pause Menu`** for a zero-code on-screen pause button!)*
+:::
+
+::: warning Moving Nodes While Paused? Check `Process → Mode`!
+When GameShell pauses the game, Godot freezes every node whose **Process → Mode** at the bottom of the Inspector is `Inherit` (default) or `Pausable`—freezing your enemies, bullets, physics, and timers automatically. Leave gameplay nodes on `Inherit`!
+:::
+
+---
+
+## Step 2: Change the Pause Key or Add a Gamepad `Start` Button (0 Code)
+
+[🟢 No Code (Project Settings)]
+
+GameShell listens for the **`mm_pause`** action in Godot's Input Map:
+
+1. Click **Project → Project Settings…** → **Input Map** tab.
+2. Find **`mm_pause`** in the action list (if you don't see it yet, run the project once or add `mm_pause`).
+3. Click **`+`** on the `mm_pause` row, press `P` or the **Start / Options** button on your Xbox/PlayStation/Switch controller, and click **OK**.
+4. Players can also rebind **Pause** themselves in-game under **Settings → Controls**!
+
+> [Annotated Guide Screenshot: Adding Keys or Gamepad Start Button to mm_pause in Input Map]
+
+---
+
+## Step 3: Show "Restart Level", Remove Unused Buttons, or Add Custom Pause Buttons (0 Code)
+
+[🟢 No Code (Inspector Checkboxes)]
+
+Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector** under **Menu Buttons & Visibility**:
+
+- **Show Pause Restart Button (`On`):** Adds a translated **Restart Level** button right below **Resume** that cleanly reloads the active level with a smooth fade!
+- **Show Save Load Buttons (`Off`):** Hides *Save Game* and *Load Game* on the Pause Menu.
+- **Show UI Showcase Button (`Off`):** Hides *UI Showcase* (uncheck before shipping!).
+- **Show Quit Button (`Off`):** Hides *Quit* on mobile builds.
+- **Custom Menu Buttons:** Expand **Custom Menu Buttons**, add a **`MenuCustomButton`** (for example, *World Map* or *Unstuck / Respawn*), and check **`Show On Pause Menu = On`**!
+
+---
+
+## Step 4: Visually Dock Left/Right, Nudge Offset & Tune Frosted Blur (0 Code)
+
+[🟢 No Code (Inspector Tuning)]
+
+Don't want the Pause card sitting dead-center on top of your player character? You can dock it to the **Left** (like *Hollow Knight* or *Hades*) or **Right** in two clicks:
+
+1. **Dock Left, Center, or Right:** Open `default_menu_config.tres` (or `res://menu_config.tres`) → **Pause Menu Layout**:
+   - Change **Pause Menu Alignment** to **`Left`**, **`Center`** *(default)*, or **`Right`**.
+   - Adjust **Pause Menu Offset (`X, Y`)** to nudge the Pause panel by exact pixel amounts!
+2. **Tune Blur Tint & Card Width:** Open your active preset (`res://addons/game_shell/presets/<name>/<name>_preset.tres`):
+   - Under **Palette → Pause Tint Color**, pick any color and alpha transparency for the frosted glass backdrop.
+   - Under **Screen Layout Metrics → Pause Modal Width**, drag the width slider (default `520` px) narrower or wider.
+3. Press **`Ctrl + S`** and test with **`F5`**!
+
+================================================================================
+SOURCE: Chapter 05 — Settings Menu, Zero-Code Key Remapping & Custom Options (https://abdulmohimen-m.github.io/gameshell/05-settings-menu.html)
+================================================================================
+
+# 05. Settings Menu: Hiding Options, Zero-Code Key Remapping & Custom Settings
+
+[Lite + Pro] [🟢 No Code (Tabs & Key Remapping)] [🟡 Optional Snippet (Custom Gameplay Sliders)]
+
+GameShell's **Settings Menu** (`res://addons/game_shell/screens/settings_menu.tscn`) automatically saves every player preference to `user://settings.cfg` and restores it the next time the game launches.
+
+> [Annotated Guide Screenshot: Settings Menu Audio & Display Tabs]
+
+Out of the box, it gives players four tabs:
+1. **Audio:** Volume sliders + Mute checkboxes for `Master`, `Music`, `UI_SFX`, and `SFX` buses + a *Test Sound* button.
+2. **Display & Theme:** Theme Preset, Screen Orientation (`16:9` / `9:16`), Window Mode (Windowed / Fullscreen / Exclusive), Resolution, VSync, Max FPS cap, UI Scale (`80%–135%`), and Reduce Motion.
+3. **Controls & Mobile:** Keyboard & Gamepad action remapping, Controller Vibration, and Mobile Virtual Joystick mode/scale/opacity/deadzone.
+4. **Language:** Instant language selector with RTL status badge.
+
+::: tip Routing Your Gameplay Sound Effects to the `SFX` Slider (0 Code)
+In your own player, enemy, or weapon scenes, select each `AudioStreamPlayer` / `AudioStreamPlayer2D` / `AudioStreamPlayer3D` node and set its **Bus** dropdown in the Inspector to **`SFX`** (or **`Music`** for level music). Now the player's Settings Menu sliders control your game's audio automatically!
+:::
+
+---
+
+## Part A: Hide Tabs or Rows You Don't Need (0 Lines of Code)
+
+[🟢 No Code (Inspector Only)]
+
+Building a **PC-only Steam game** that only has one art theme and one language? Clean up the Settings Menu visually:
+
+1. Double-click `res://addons/game_shell/resources/default_menu_config.tres` (or `res://menu_config.tres`) in the **FileSystem** dock.
+2. In the **Inspector** under **Settings Menu Tabs & Options**, check or uncheck any option:
+
+> [Annotated Guide Screenshot: MenuConfig Checkboxes for Settings Tabs and Rows]
+
+- **Show Theme Selector In Settings (`Off`):** Locks your game's visual art style so players cannot switch presets.
+- **Show Orientation In Settings (`Off`):** Hides the *Landscape / Portrait* dropdown on desktop-only games.
+- **Show Mobile Touch Settings (`Off`):** Hides the Virtual Joystick sliders on PC/Console games while **keeping Keyboard & Gamepad remapping and Controller Vibration visible**!
+- **Show Audio Tab / Show Display Tab / Show Controls Tab / Show Language Tab:** Uncheck any entire tab to hide it completely (for example, uncheck `Show Language Tab` if your game only ships in English).
+3. Save with **`Ctrl + S`**.
+
+---
+
+## Part B: Add Your Game's Controls (`jump`, `attack`, `dash`) to Key Remapping (0 Lines of Code!)
+
+[🟢 No Code (Project Settings + Inspector)]
+
+> [Annotated Guide Screenshot: Settings Menu Controls & Key Remapping Tab]
+
+Want players to rebind your game's own actions (like `jump`, `attack`, or `interact`) with keyboard keys or gamepad buttons—and have **Reset Defaults** restore your original keys automatically—without editing a single script?
+
+1. **Add your actions to Godot's Input Map:**
+   - Open **Project → Project Settings → Input Map**.
+   - Type `jump` in **Add New Action**, click **+ Add**, and assign its default keyboard key (e.g. `Space`) and/or gamepad button (e.g. `Joypad Button 0 / Bottom Action`). Repeat for `attack`, `dash`, etc.
+2. **List them in `Extra Rebindable Actions`:**
+   - Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector** → **Settings Menu Tabs & Options → Extra Rebindable Actions** (`PackedStringArray`).
+   - Click **+ Add Element** for each action:
+     - Type **`jump`** → displays automatically as **"Jump"**.
+     - Or type **`attack:Primary Attack`** *(action name + `:` + friendly display label)* → displays as **"Primary Attack"**.
+     - *(Multi-language tip: Type **`attack:SETTINGS_ACT_ATTACK`** and add `SETTINGS_ACT_ATTACK` to `translations.csv` to translate the label across all languages!)*
+3. Save with **`Ctrl + S`** and run **`F5`**! Your controls now appear in **Settings → Controls**, persist to `user://settings.cfg`, and reset cleanly when **Reset Defaults** is clicked.
+
+---
+
+## Part C: Add a Custom Gameplay Option (e.g., *Camera Shake* or *Screen Flash*)
+
+[🟡 Optional Copy-Paste GDScript]
+
+You can also store and read any custom gameplay preference (`camera_shake`, `auto_aim`, `damage_numbers`) using `GameShell.settings_service`—it automatically writes to `user://settings.cfg`!
+
+### Saving & Reading Any Custom Setting From Your Own UI or Gameplay Script
+If you drop a `CheckButton` or `HSlider` onto your own menu or HUD (or add a toggle inside `settings_menu.gd`):
+
+```gdscript
+# Save a custom setting anywhere (auto-writes to user://settings.cfg):
+GameShell.settings_service.set_value("gameplay", "camera_shake", true)
+
+# Read it anywhere in your camera or player script (with fallback default `true`):
+var shake_on: bool = GameShell.settings_service.get_value("gameplay", "camera_shake", true)
+if shake_on:
+	apply_explosion_shake()
+```
+
+You can also react live the instant a setting changes:
+```gdscript
+func _ready() -> void:
+	GameShell.settings_service.settings_changed.connect(_on_setting_changed)
+
+func _on_setting_changed(section: String, key: String, value: Variant) -> void:
+	if section == "gameplay" and key == "camera_shake":
+		print("Camera shake is now: ", value)
+```
+
+================================================================================
+SOURCE: Chapter 06 — Changing, Locking & Creating Themes (+ Sprite Size Cheat-Sheet) (https://abdulmohimen-m.github.io/gameshell/06-themes-and-presets.html)
+================================================================================
+
+# 06. Changing, Locking & Creating Visual Themes
+
+[Lite + Pro] [Pro: 5 Genre Presets] [🟢 No Code (Inspector & Visual Theme Editor)]
+
+In GameShell, a **Theme Preset** (`MenuPreset`) is much more than just colors—changing a single preset swaps the **9-slice UI button/panel textures, typography fonts, color palette, animated background art & shader, default scene transition, looping menu music, and all 10 UI sound effects** at once!
+
+> [Annotated Guide Screenshot: All 5 Built-In Genre Presets]
+
+| Preset ID | Included In | Visual Style & Default Transition |
+| :--- | :---: | :--- |
+| **`casual`** | [Lite + Pro] | Glossy sky-island candy pills, `Fredoka` + `Nunito` fonts, `&"bubble_iris"` transition |
+| **`storybook`** | [Pro] | Warm fairytale parchment & ink woodland, `Fraunces` + `Nunito`, `&"page_curl"` transition |
+| **`horror`** | [Pro] | Distressed slate, VHS scanlines & analog dread, `CaveatBrush` + `SpecialElite`, `&"horror_static"` |
+| **`fantasy`** | [Pro] | Obsidian & gilded runic stone + arcane embers, `Lora` serif, `&"arcane_wipe"` |
+| **`action`** | [Pro] | Tactical carbon HUD & neon amber/crimson sparks, `Teko` + `Rajdhani`, `&"diagonal_slash"` |
+
+---
+
+## Task 1: Change Your Game's Default Theme (0 Lines of Code)
+
+[🟢 No Code (Inspector Only)]
+
+1. In the **FileSystem** dock, double-click `res://addons/game_shell/resources/default_menu_config.tres` (or `res://menu_config.tres`).
+2. In the **Inspector** under **Scenes & Boot → Default Preset Id**, type the exact lowercase ID of the theme you want:
+   - `casual`
+   - `storybook` *(Pro)*
+   - `horror` *(Pro)*
+   - `fantasy` *(Pro)*
+   - `action` *(Pro)*
+3. Save with **`Ctrl + S`**.
+
+> [Annotated Guide Screenshot: Selecting Default Preset Id in default_menu_config.tres]
+
+::: warning Why Did My Previous Theme Still Load When I Pressed F5?
+GameShell remembers the last theme you picked in `user://settings.cfg`! Click **Settings → Reset Defaults** once in-game (twice to confirm) so your new `Default Preset Id` takes over immediately.
+:::
+
+---
+
+## Task 2: Lock Your Shipped Game to One Theme (0 Lines of Code)
+
+[🟢 No Code (Inspector Only)]
+
+Most commercial games ship with **one** signature look and don't want players switching UI skins in Settings (and don't want unused theme music/textures taking up download size!):
+
+1. Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector**.
+2. Uncheck **Menu Buttons & Visibility → Show Main Menu Demo Bar**.
+3. Uncheck **Settings Menu Tabs & Options → Show Theme Selector In Settings**.
+4. *(Optional — Shrink Export Download Size)* Expand **Scenes & Boot → Presets** (`Array[MenuPreset]`), remove the presets you aren't using with the trash-can icon, and delete their unused folders inside `res://addons/game_shell/presets/`.
+5. Save with **`Ctrl + S`**.
+
+---
+
+## Task 3: Switch Themes Per Level Visually (or From 1 Line of Code)
+
+Want your game's Pause Menu and HUD to dynamically transform from *Whimsical Storybook* into *Survival Horror* when the player enters a haunted dungeon level?
+
+- **Visual Node Way (0 Code):** Select the **`GameShellSceneConfig`** node inside your dungeon `.tscn` scene and type **`horror`** into **Preset Override Id** in the Inspector!
+- **GDScript Way (1 Line):** Call `GameShell.apply_preset(&"horror", false, false)` anywhere in code (`play_bgm = false` switches UI visuals without starting menu background music).
+
+---
+
+## Task 4: Create Your Own Custom Visual Theme in Godot's Theme Editor (0 Code)
+
+[🟢 No Code (Duplicate & Edit Visually)]
+
+Want to reskin GameShell with your own painted UI boxes, colors, and fonts without running a builder script? Duplicate the closest preset into your own project folder (outside `addons/game_shell/` so addon updates never touch it!):
+
+1. In Godot's **FileSystem** dock, expand `res://addons/game_shell/presets/`.
+2. **Right-click** the `casual` folder (or whichever Pro preset matches your layout best) → **Duplicate…** and save/move it to `res://themes/my_game/`.
+3. Inside `res://themes/my_game/`, rename:
+   - `casual_preset.tres` → `my_game_preset.tres`
+   - `casual_theme.tres` → `my_game_theme.tres`
+   - `casual_sfx_bank.tres` → `my_game_sfx_bank.tres`
+4. Double-click **`my_game_preset.tres`** in the **Inspector**:
+   - Change **Preset Id** to `my_game`, and drag `my_game_theme.tres` and `my_game_sfx_bank.tres` onto **Ui Theme** and **Sfx Bank**.
+   - Under **Palette**, pick your brand colors (`Primary Color`, `Secondary Color`, `Accent Color`, `Text Color`, `Pause Tint Color`, `Transition Fill Color`).
+5. Double-click **`my_game_theme.tres`** to open Godot's **Visual Theme Editor** at the bottom of the screen! Click any type (`PrimaryButton`, `SecondaryButton`, `DangerButton`, `CardPanel`, `ModalPanel`), click its `StyleBoxTexture`, and drag the yellow **9-Slice Texture Margin lines** visually!
+6. Register `my_game_preset.tres` inside `default_menu_config.tres` (or `res://menu_config.tres`) → **Presets**, set **Default Preset Id** to `my_game`, and press **`Ctrl + S`**.
+
+---
+
+## Task 5: 2D Artist Sprite Dimensions & 9-Slice Margin Cheat-Sheet
+
+Handing sprite specs to a 2D artist painting custom PNGs in **Aseprite, Photoshop, Procreate, or Illustrator** (or feeding assets into Pro's `tools/build_presets.gd`)? Use these exact pixel sizes so every button, panel, and mobile control scales razor-sharp without stretching corners:
+
+| UI Asset / Sprite | Recommended PNG Size | 9-Slice `Texture Margins` (L / T / R / B) | Where It Is Used |
+| :--- | :---: | :---: | :--- |
+| **Menu Backdrop (`bg_<id>.png`)** | `1920 × 1080` px | Full bleed (cover-scaled) | `MenuPreset → Background Texture` |
+| **Modal Panel (`modal_panel.png`)** | `384 × 384` px | `40`–`56` px all sides | Main Menu button box, Pause, Settings, Save Browser (`ModalPanel`) |
+| **Card Panel (`card_panel.png`)** | `320 × 320` px | `28`–`40` px all sides | Title card, Save slot cards, Showcase cards (`CardPanel`) |
+| **Action Buttons (`btn_primary/secondary/danger*.png`)** | `260 × 58` px | `24` px Left/Right, `18` px Top/Bottom | `PrimaryButton`, `SecondaryButton`, `DangerButton` (`normal`, `hover`, `pressed`, `focus`, `disabled`) |
+| **Square Icon Button (`btn_icon*.png`)** | `58 × 58` px | `16` px all sides | Compact square icon buttons (`IconButton`) |
+| **Tab Header (`tab_selected / tab_unselected.png`)** | `240 × 52` px | `22` px Left/Right, `16` px Top/Bottom | `SettingsMenu` top tabs (`TabContainer` / `TabBar`) |
+| **Dropdown Box (`option_normal / hover / focus.png`)** | `220 × 48` px | `20` px Left/Right, `14` px Top/Bottom | Language, Resolution & Mode selectors (`OptionButton`) |
+| **Keybind Keycap (`keycap_normal / active.png`)** | `110 × 46` px | `16` px Left/Right, `14` px Top/Bottom | `InputRemapButton` keycaps (`KeycapButton`) |
+| **Horizontal Progress (`progress_track / fill.png`)** | `260 × 30` px | `14` px Left/Right, `10` px Top/Bottom | Loading bar & HUD bars (`ProgressBar`) |
+| **Sliders (`slider_h_*` / `slider_grabber*.png`)** | `180 × 22` / `40 × 40` px | Track: `10` px L/R; Grabber: centered | Volume, UI Scale & Touch sliders (`HSlider` / `VSlider`) |
+| **Radial Rings (`circular_ring_under / progress.png`)** | `256 × 256` px | Centered square `1:1` ring | `CircularProgressBar` (`MenuPreset → Custom Control Textures`) |
+| **Virtual Joystick (`joystick_base / knob.png`)** | `256 × 256` / `116 × 116` px | Centered `1:1` circles | `TouchControlsHUD` & `MenuVirtualJoystick` |
+| **Crest Emblem & Divider (`emblem` / `divider_gem`)** | `236 × 236` / `64 × 28` px | Centered ornament | Splash / empty save watermark & Settings divider ornament |
+| **Checkboxes, Pill Toggles & Arrows (`icons/*.svg`)** | Vector `.svg` (`24`–`56` px) | Crisp vector scaling (`_rtl` mirrored variants for toggles) | `CheckBox`, `CheckButton`, `OptionButton`, `PopupMenu`, `LineEdit` |
+
+================================================================================
+SOURCE: Chapter 07 — Backgrounds, Level Music Crossfading & UI Sound Effects (https://abdulmohimen-m.github.io/gameshell/07-backgrounds-and-audio.html)
+================================================================================
+
+# 07. Changing Backgrounds, Level Music Crossfading & UI Sound Effects
+
+[Lite + Pro] [🟢 100% No Code (Inspector & Visual Nodes)]
+
+Replacing the Main Menu's background artwork, looping title music, automatic level-music crossfades, or any of the 10 UI button sound effects requires **zero code**—just drag and drop your `.png`, `.ogv`, `.wav`, or `.ogg` files in the Godot Inspector!
+
+---
+
+## Part 1: Change the Menu Background Image, Video, or Shader
+
+Every GameShell screen (`SplashScreen`, `MainMenu`, and `LoadingScreen`) uses the **`MenuBackground`** component, which layers up to 4 visual elements automatically:
+1. Solid fallback `Surface Color`
+2. Static `16:9` Artwork (`Background Texture`)
+3. Optional Looping Video (`Background Video`) or Sprite Animation (`Background Frames`)
+4. Optional Atmospheric Overlay Shader (`Background Shader` — floating dust motes, embers, bokeh, or VHS scanlines)
+
+### Step-by-Step: Swap Your Background in the Inspector
+
+1. Import your background image (recommended `1920 × 1080` `.png` or `.webp`) or `.ogv` Theora video into your Godot project folder.
+2. In the **FileSystem** dock, open your active preset (`res://addons/game_shell/presets/<preset_name>/<preset_name>_preset.tres` or your custom preset).
+3. In the **Inspector**, expand **Backdrop & Transitions**:
+
+> [Annotated Guide Screenshot: Swapping Background Texture, Video, Transitions & Audio in MenuPreset]
+
+- **Static painted or screenshot background:** Drag your `.png` / `.webp` onto **Background Texture**.
+- **Keep or remove floating particles/shader:** Leave **Background Shader** to keep subtle floating bokeh/embers over your image, or click the dropdown arrow → **Clear** for a completely clean image.
+- **Looping animated `.ogv` video background:** Drag an `.ogv` Ogg Theora file onto **Background Video**.
+- **Frame-by-frame pixel art (`SpriteFrames`):** Drag a `SpriteFrames` `.tres` onto **Background Frames**—GameShell automatically cover-scales it across both `16:9` Landscape and `9:16` Portrait!
+4. Press **`Ctrl + S`** to save.
+
+::: tip Reusing `MenuBackground` Inside Your Own Visual Scenes
+In any custom `Control` or `ManagedMenuRoot` scene (such as Credits or Level Select), click **+ Add Child Node → `MenuBackground`** and place it as the first child so it draws behind your buttons!
+:::
+
+---
+
+## Part 2: Change Menu Background Music (`BGM`)
+
+1. Import your title music (`.ogg`, `.mp3`, or `.wav`) into Godot.
+   - **Making it loop seamlessly:** Select your audio file in the **FileSystem** dock, click the **Import** tab (top-left next to Scene), check **Loop** (`Loop Mode = Forward` for `.wav`), and click **Reimport**.
+2. Open your active `<preset_name>_preset.tres` in the **Inspector** and expand **Audio**.
+3. Drag your audio file onto **Bgm Stream** (or click **Clear** if you want a silent Main Menu).
+4. *(Optional)* Have a second ambient wind/rain loop? Drag it onto **Ambience Stream**.
+5. Press **`Ctrl + S`**. GameShell automatically crossfades your BGM on the `Music` bus!
+
+---
+
+## Part 3: Replace Any of the 10 UI Button Sound Effects (`MenuSfxBank`)
+
+GameShell automatically wires every button, tab, checkbox, toggle, and slider in your menus to play crisp feedback sounds on the `UI_SFX` audio bus—without you connecting a single audio node by hand!
+
+1. Open your active preset (`<preset_name>_preset.tres`) in the **Inspector** → **Audio** → click **`Sfx Bank`** (or double-click `<preset_name>_sfx_bank.tres` directly):
+
+> [Annotated Guide Screenshot: Editing the 10 UI Interaction Sound Slots in MenuSfxBank]
+
+| Slot Name | When GameShell Plays It Automatically |
+| :--- | :--- |
+| **`Hover`** | Mouse cursor enters a button/tab, or gamepad D-pad moves focus |
+| **`Click`** | Standard button (`New Game`, `Load`, `Settings`) is pressed |
+| **`Back`** | *Close*, *Back*, *Cancel*, or *Quit* button is pressed |
+| **`Toggle On` / `Toggle Off`** | `CheckButton` or `CheckBox` is switched On or Off |
+| **`Slider Tick`** | Volume or UI Scale `HSlider` is dragged (throttled smoothly by `Slider Cooldown Ms`) |
+| **`Tab Switch`** | Player switches tabs in `TabContainer` (e.g., Audio → Display → Controls) |
+| **`Pause Open` / `Pause Close`** | Player presses `Escape` to open or dismiss the Pause Menu |
+| **`Error`** | Invalid action (e.g., missing save slot, or button with `Sfx Role = error`) |
+
+2. Drag your own `.wav` or `.ogg` sounds into any slot (trim leading silence to `0 ms` so clicks feel instant!).
+3. Under **Playback Tuning**, adjust **Pitch Min** (`0.96`) and **Pitch Max** (`1.04`)—set both to `1.0` if you want zero random pitch variation—and press **`Ctrl + S`**.
+
+---
+
+## Part 4: Stop Menu Music or Crossfade Into Level Music Automatically (0 Code!)
+
+[🟢 No Code (Inspector Checkbox or Level Node)]
+
+Because GameShell's music player lives on the global `/root/GameShell` autoload, **title music stays alive across scenes unless you tell GameShell how to hand off music when gameplay begins**. You have two zero-code ways to control it:
+
+### Way A: Auto-Stop Menu Music Whenever Gameplay Starts (1 Checkbox)
+Use this if your gameplay levels already have their own `AudioStreamPlayer` node (`Bus = Music`, `Autoplay = On`):
+1. Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector**.
+2. Expand **Audio & Music Handoff** and check **Stop Menu Bgm On Gameplay** (**`On`**).
+3. Adjust **Menu Bgm Fade Sec** (default `0.5` sec) and save (`Ctrl + S`).
+   - Now title music fades out smoothly whenever the player enters a level—and fades right back in whenever they return to the Main Menu!
+
+### Way B: Smoothly Crossfade Different Music Tracks Per Level (`GameShellSceneConfig`)
+Want GameShell's built-in dual-deck crossfader to transition seamlessly from *Title Music* → *Forest Level Music* → *Boss Arena Music* without creating extra `AudioStreamPlayer` nodes?
+1. Select the **`GameShellSceneConfig`** node inside your level `.tscn` (see [Chapter 04](https://abdulmohimen-m.github.io/gameshell/04-pause-menu.html)).
+2. In the **Inspector**, set **Music Mode** to **`Crossfade Custom Track`**.
+3. Drag that level's `.ogg` / `.wav` / `.mp3` track onto **Custom Bgm Stream** and save!
+
+::: info Optional 1-Line GDScript Audio Control
+Need to cut or swap music mid-level during a boss phase transition?
+```gdscript
+GameShell.stop_bgm(0.5)                       # Fade out active BGM over 0.5s
+GameShell.crossfade_bgm(boss_phase_2_ogg, 0.8) # Smoothly crossfade to a new AudioStream
+```
+:::
+
+---
+
+## Part 5: Change Single-Button Sounds or Silence Specific Controls Visually (0 Code!)
+
+[🟢 No Code (Inspector Dropdown or Metadata)]
+
+What if you have one special button that should play the **`back`** or **`error`** sound instead of `click`—or a decorative slider/button that should make **no sound at all**?
+
+- **On `GameShellActionButton` nodes:** Simply pick **`Sfx Role`** (`Auto`, `click`, `back`, `tab_switch`, `error`, or `Silent`) from the Inspector dropdown!
+- **On any standard Godot `Button`, `CheckBox`, or container `Control`:**
+  1. Select the node in the Scene Tree and scroll to the very bottom of Godot's **Inspector**.
+  2. Click **+ Add Metadata**:
+     - To change its click sound: Name = **`mm_sfx_role`**, Type = **`String`** → click **Add**, then type `back`, `error`, or `tab_switch`!
+     - To mute hover & click sounds on that node (and all its children): Name = **`mm_silent`**, Type = **`bool`** → click **Add**, then check **`On`**!
+- **Triggering a UI sound manually from gameplay code (e.g. "Not Enough Gold" in a shop):**
+  ```gdscript
+  GameShell.play_ui_sfx(&"error") # Accepts &"hover", &"click", &"back", &"error", &"toggle_on", etc.
+  ```
+
+================================================================================
+SOURCE: Chapter 08 — Scene Transitions & Loading Screens (https://abdulmohimen-m.github.io/gameshell/08-transitions-and-loading.html)
+================================================================================
+
+# 08. Scene Transitions & Loading Screens
+
+[Lite + Pro] [Pro: 6 Shaders & Video Stingers] [🟢 No Code] [🟡 1-Line GDScript]
+
+Whenever a player starts a new game, loads a save, returns to the Main Menu, or walks through a portal into Level 2, GameShell handles **both** the screen transition animation and background multi-threaded scene loading so your game never stutters or shows a frozen white window.
+
+> [Annotated Guide Screenshot: Threaded Loading Screen and Scene Transition Overlay]
+
+---
+
+## Built-In Scene Transition Styles
+
+| Transition ID | Included In | Visual Effect |
+| :--- | :---: | :--- |
+| **`fade`** | [Lite + Pro] | Clean universal fade to `Transition Fill Color` *(also used automatically when **Reduce Motion** is enabled)* |
+| **`bubble_iris`** | [Lite + Pro] | Bouncy cloud/circle iris wipe (*Casual* default) |
+| **`page_curl`** | [Pro] | Turning fairytale parchment page stinger + diagonal curl shader (*Storybook* default) |
+| **`horror_static`** | [Pro] | Creeping ink/VHS analog static glitch wipe (*Horror* default) |
+| **`arcane_wipe`** | [Pro] | Glowing runic astrolabe diamond iris wipe (*Fantasy* default) |
+| **`diagonal_slash`** | [Pro] | High-speed `45°` tactical armor shutter slam (*Action* default) |
+
+---
+
+## Task 1: Change a Theme's Default Transition (0 Code)
+
+[🟢 No Code (Inspector Only)]
+
+1. Open your active preset (`res://addons/game_shell/presets/<name>/<name>_preset.tres`) in the **Inspector**.
+2. Expand **Backdrop & Transitions** (see screenshot in [Chapter 07](https://abdulmohimen-m.github.io/gameshell/07-backgrounds-and-audio.html)).
+3. Change **Default Transition** to any ID from the table above (for example, `fade` or `arcane_wipe`).
+4. *(Optional — Change Transition Colors)* Under **Palette**, tweak **Transition Fill Color** and **Transition Accent Color** to match your game's colors!
+5. Save with **`Ctrl + S`**.
+
+---
+
+## Task 2: Remove `.ogv` Video Stingers (Use Pure Shaders Only — 0 Code)
+
+By default, each preset includes pre-rendered `.ogv` chroma-keyed video stingers (`Transition Video In`, `Transition Video Out`, and `Transition Hold Texture`). If you prefer **lightweight procedural shader wipes** (or want a smaller export size):
+
+1. Open your `<name>_preset.tres` in the **Inspector** → **Backdrop & Transitions**.
+2. Click the dropdown arrow next to **Transition Video In → Clear** and **Transition Video Out → Clear**.
+3. Save with **`Ctrl + S`**. GameShell automatically falls back to the crisp `.gdshader` wipe (`transition_<id>.gdshader`)!
+
+::: info Want Zero Fancy Wipes Everywhere?
+Simply set **Default Transition** to `fade` in your preset! Whenever the transition ID is `fade`, GameShell skips video stingers and plays a clean, fast color fade.
+:::
+
+---
+
+## Task 3: Switch Levels From Doors, Portals, or Boss Triggers (1 Line)
+
+[🟡 Copy-Paste 1 Line]
+
+Instead of calling Godot's raw `get_tree().change_scene_to_file(...)` (which freezes the screen while loading heavy 3D/2D assets), call **`GameShell.change_scene(...)`** anywhere in your scripts:
+
+```gdscript
+# 1. Switch to Level 2 using the active theme's default transition + Loading Screen:
+GameShell.change_scene("res://levels/level_02.tscn")
+
+# 2. Switch to a specific scene with a chosen transition AND skip the Loading Screen (great for tiny fast 2D rooms!):
+GameShell.change_scene("res://levels/shop_room.tscn", &"fade", false)
+
+# 3. Return from a Victory / Game Over screen back to the Main Menu:
+GameShell.show_main_menu(&"fade")
+```
+
+Want to run code the exact moment a transition finishes? Connect to GameShell's signals:
+```gdscript
+GameShell.scene_transition_started.connect(func(target: String, trans_id: StringName) -> void:
+	print("Leaving for: ", target)
+)
+GameShell.scene_transition_completed.connect(func(target: String) -> void:
+	print("Arrived at: ", target)
+)
+```
+
+---
+
+## Task 4: Customize or Speed Up the Loading Screen (0 Code)
+
+[🟢 No Code (Inspector + CSV)]
+
+### Change How Long the Loading Screen Stays Visible
+Small 2D scenes often finish loading in `0.02` seconds! To keep the loading screen from flashing for a single frame when `show_loading_screen = true`, GameShell holds it smoothly for **Min Loading Time (sec)**:
+1. Open `res://addons/game_shell/resources/default_menu_config.tres` in the **Inspector**.
+2. Drag **Scenes & Boot → Min Loading Time Sec** anywhere from `0.65` seconds down to **`0.0`** (if you only want it visible while big scenes are genuinely still loading) or up to **`2.0`** seconds so players have time to read your gameplay tips!
+3. Save with **`Ctrl + S`**.
+
+### Customize the Gameplay Tips on the Loading Screen
+1. Open `addons/game_shell/localization/translations.csv`.
+2. Edit `LOADING_TITLE`, `LOADING_TIP_1`, `LOADING_TIP_2`, and `LOADING_TIP_3` with hints for your own game:
+   ```csv
+   LOADING_TITLE,Entering the Dungeon...,جاري التحميل...,Cargando...,読み込み中...
+   LOADING_TIP_1,Tip: Hold Dodge right before an attack lands to parry!,...
+   LOADING_TIP_2,Tip: Campfires restore full health and save your progress.,...
+   LOADING_TIP_3,Tip: Secret walls crack when struck with heavy weapons.,...
+   ```
+3. Save the CSV—your custom tips will rotate automatically on every load!
+
+================================================================================
+SOURCE: Chapter 09 — Save & Load Slots, Thumbnails & Save Versioning (https://abdulmohimen-m.github.io/gameshell/09-save-and-load.html)
+================================================================================
+
+# 09. Save & Load Slots, Live Thumbnails & Save Versioning
+
+[Lite + Pro] [🟢 Inspector Slot Count] [🟡 Copy-Paste 8 Lines]
+
+GameShell includes a complete **Save & Load Slots Browser** (`res://addons/game_shell/screens/save_slots_menu.tscn`) with **automatic live `320 × 180` gameplay screenshot thumbnails**, custom player notes, timestamps, two-click overwrite confirmation (so players never overwrite a 40-hour save by accident!), and atomic file writes (so a power outage mid-save never corrupts an existing slot).
+
+> [Annotated Guide Screenshot: Save & Load Slots Browser with Live Viewport Screenshot Thumbnails]
+
+---
+
+## Step 1: Connect Your Gameplay Scene to Save & Load (Copy-Paste)
+
+[🟡 Copy-Paste Snippet]
+
+Your player and level scripts **never** need to talk to the Save Menu UI directly. Instead, you simply tell GameShell:
+1. **"Here is a function that returns a `Dictionary` of what I want saved."**
+2. **"Here is a function that puts those values back when a save is loaded."**
+
+Paste this into your main gameplay level script (for example, `level_01.gd` or `game_world.gd`):
+
+```gdscript
+extends Node2D # (or Node3D)
+
+var score: int = 0
+var health: float = 100.0
+
+func _ready() -> void:
+	GameShell.set_pause_enabled(true)
+	GameShell.register_game_state_handlers(_collect_save_data, _apply_save_data)
+
+func _exit_tree() -> void:
+	GameShell.unregister_game_state_handlers()
+	GameShell.set_pause_enabled(false)
+
+# 1. GameShell calls this automatically whenever the player clicks "Save"
+func _collect_save_data() -> Dictionary:
+	return {
+		"save_version": 1,
+		"score": score,
+		"health": health,
+		"player_x": $Player.global_position.x,
+		"player_y": $Player.global_position.y,
+	}
+
+# 2. GameShell calls this automatically after loading the saved level scene!
+func _apply_save_data(data: Dictionary) -> void:
+	score = int(data.get("score", 0))
+	health = float(data.get("health", 100.0))
+	$Player.global_position = Vector2(
+		float(data.get("player_x", 0.0)),
+		float(data.get("player_y", 0.0))
+	)
+```
+
+### What GameShell Handles Automatically When Saving & Loading:
+- **Live Screenshot Capture:** When the player saves from the Pause Menu, GameShell momentarily hides the Pause and Save overlays for 1 rendered frame, snaps a clean `320 × 180` PNG thumbnail of your live game world, and restores the menu invisibly!
+- **Cross-Scene Loading:** GameShell records which `.tscn` level the player was in (`meta["scene_path"]`) and which theme preset was active. Even if the player clicks **Continue** or **Load Game** from the Main Menu, GameShell transitions into the exact level `.tscn` first, waits for `_ready()` to register your handlers, and then hands your `Dictionary` to `_apply_save_data(data)`!
+
+::: warning Save Plain Data Types Inside Your Dictionary
+JSON save files love plain numbers (`int`, `float`), strings (`String`), booleans (`bool`), `Array`, and `Dictionary`. Convert Godot `Vector2` / `Vector3` into `player_x` / `player_y` numbers or `{"x": pos.x, "y": pos.y}` dictionaries just like the example above!
+:::
+
+---
+
+## Step 2: Trigger Autosaves or Campfire Checkpoints
+
+- **Visual Save Statue / Campfire Button (0 Code):** Place a **`GameShellActionButton`** on your campfire prompt with **`Action = Open Save Slots`**!
+- **Quiet Background Autosave (1 Line of Code):**
+  ```gdscript
+  await GameShell.save_game("slot_1", "Crystal Cavern Campfire", true)
+  ```
+
+---
+
+## Step 3: Change the Number of Save Slots — or Turn Saves Off (0 Code)
+
+[🟢 No Code (Inspector Only)]
+
+1. Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector**.
+2. **To change how many slots appear (`1` to `20`):** Under **Saves & Localization → Max Save Slots**, set any number (default is `6`).
+3. **To turn Save/Load buttons off completely** (for arcade, multiplayer, or roguelike games): Under **Menu Buttons & Visibility**, uncheck **Show Save Load Buttons**.
+4. Save with **`Ctrl + S`**.
+
+---
+
+## Step 4: Multi-Level Games (`GameState` Autoload) & Safe Save Versioning Across Patches
+
+### Combining Global Player Inventory with Per-Level State
+If your RPG or Metroidvania has 20 rooms and stores persistent gold, inventory, and quests in your own global Autoload (for example, `/root/PlayerData`), you don't have to copy-paste inventory code into every level! Connect your Autoload directly to GameShell's `save_data_requested` and `save_data_loaded` signals once:
+
+```gdscript
+# Inside your own persistent PlayerData.gd Autoload:
+extends Node
+
+var gold: int = 50
+var unlocked_double_jump: bool = false
+
+func _ready() -> void:
+	GameShell.save_data_requested.connect(_on_save_requested)
+	GameShell.save_data_loaded.connect(_on_save_loaded)
+
+func _on_save_requested(_slot_id: String, out_payload: Dictionary) -> void:
+	var data: Dictionary = out_payload.get("data", {})
+	data["save_version"] = 2
+	data["gold"] = gold
+	data["unlocked_double_jump"] = unlocked_double_jump
+	out_payload["data"] = data
+
+func _on_save_loaded(_slot_id: String, data: Dictionary) -> void:
+	gold = int(data.get("gold", 50))
+	unlocked_double_jump = bool(data.get("unlocked_double_jump", false))
+```
+
+### Protecting Old Player Saves When You Ship Patch 1.1+
+Always read keys using **`data.get("new_feature_key", safe_default)`** and include `"save_version": 1`. When you ship Patch 1.1 on Steam or itch.io with new abilities or stats, players loading an older v1 save file automatically receive `safe_default` instead of crashing!
+
+---
+
+## Advanced: Swap In Encrypted Saves or Steam Cloud (`SaveProvider`)
+
+Need encrypted binary files or custom Steam Cloud sync instead of JSON files in `user://saves/`? Subclass `SaveProvider` (`res://addons/game_shell/services/save_provider.gd`), override `list_slots()`, `save_slot()`, `load_slot()`, `delete_slot()`, and `has_slot()`, and register it once at startup:
+```gdscript
+GameShell.save_service.set_provider(MyEncryptedSaveProvider.new())
+```
+
+================================================================================
+SOURCE: Chapter 10 — Mobile Virtual Joysticks & 9:16 Portrait Mode (https://abdulmohimen-m.github.io/gameshell/10-mobile-and-portrait.html)
+================================================================================
+
+# 10. Mobile Virtual Joysticks, Safe Areas & `9:16` Portrait Mode
+
+[Lite + Pro] [🟢 Drag-and-Drop Scene] [🟡 Copy-Paste 3 Lines]
+
+Shipping on **Android, iOS, or Mobile Web** (or building a vertical `9:16` mobile game)? GameShell handles touch virtual joysticks, phone camera notches, and live `16:9` ↔ `9:16` screen reflow out of the box.
+
+> [Annotated Guide Screenshot: 9:16 Portrait Layout and In-Game TouchControlsHUD]
+
+---
+
+## Part 1: Drop Dual Virtual Joysticks Into Any Level (`TouchControlsHUD`)
+
+1. Open your playable 2D or 3D level scene in Godot.
+2. Select your level's root node in the **Scene** dock (top-left) and click the **Chain Link icon** (*Instantiate Child Scene*, or press **`Ctrl + Shift + A`**).
+3. Pick **`res://addons/game_shell/components/touch_controls_hud.tscn`** and click **Open**.
+
+> [Annotated Guide Screenshot: Adding TouchControlsHUD and Widgets in the 2D Scene Editor]
+
+### How Your Player Script Reads the Joysticks:
+- **Left Stick (`Move`):** Automatically injects Godot's `move_left`, `move_right`, `move_up`, and `move_down` actions! If your player script already uses `Input.get_vector("move_left", "move_right", "move_up", "move_down")`, **movement works with zero extra code**!
+- **Action Button & Pause Button:** The HUD's **Action** button automatically triggers `action_primary`, and the top-right **Pause** button opens GameShell's Pause Menu!
+- **Right Stick (`Aim / Camera`):** Connect to `aim_vector_changed` (or `move_vector_changed`) in 3 lines if you are building a twin-stick shooter or 3D camera controller:
+  ```gdscript
+  func _ready() -> void:
+  	$TouchControlsHUD.aim_vector_changed.connect(func(aim_dir: Vector2) -> void:
+  		player_aim_direction = aim_dir
+  	)
+  ```
+
+::: tip Smart Auto-Hide on Desktop!
+On Windows/macOS/Linux desktop builds, `TouchControlsHUD` **hides itself automatically** so PC players don't see mobile joysticks on their monitor—and **shows itself automatically** on Android, iOS, or whenever a touchscreen tap is detected!
+:::
+
+---
+
+## Part 2: Test Mobile Joysticks on Your PC With a Mouse (0 Code)
+
+You don't need to export to an Android phone every time you want to test touch controls:
+
+1. Run your game (`F5`) and open **Settings → Controls**.
+2. Turn **Simulate Mobile HUD** **On**.
+3. Start your game—the virtual joysticks appear on your PC monitor, and you can **click and drag them with your mouse**!
+4. Try changing **Joystick Mode** in Settings between:
+   - **Fixed:** Sticks stay anchored in the bottom corners.
+   - **Dynamic:** Stick appears wherever the player's thumb touches inside the touch zone.
+   - **Following:** Stick base smoothly follows the player's thumb if they drag past the outer ring!
+
+---
+
+## Part 3: Switch Your Game to `9:16` Portrait Mode (`720 × 1280`)
+
+Building a vertical one-handed mobile game? Every single GameShell screen (`SplashScreen`, `MainMenu`, `SettingsMenu`, `SaveSlotsMenu`, `PauseMenu`, `LoadingScreen`, and `UIShowcasePanel`) automatically reflows into a vertical `9:16` layout!
+
+- **Test it live in-game:** Click **Portrait** in the top-right corner of the Main Menu (or switch **Settings → Display → Screen Orientation** to **Portrait**).
+- **Lock your game to Portrait at startup:** Call one line in your boot/level script (or set your project viewport in **Project Settings → Display → Window** to `720 × 1280`):
+  ```gdscript
+  GameShell.set_screen_orientation("portrait")
+  ```
+
+---
+
+## Part 4: Protect Your Own HUD From Phone Camera Notches (`SafeAreaContainer`)
+
+Modern iPhones and Android phones have rounded corners, front camera cutouts, and bottom home-swipe bars that can cut off health bars placed at `(0, 0)`.
+
+Whenever you build your own gameplay HUD:
+1. Add a **`SafeAreaContainer`** node (**+ Add Child Node → search `SafeAreaContainer`**) set to **Full Rect** anchors inside your HUD `CanvasLayer`.
+2. Put your health bar, score counter, and minimap **inside** `SafeAreaContainer`.
+3. In the **Inspector**, set `Base Margin Horizontal` and `Base Margin Vertical` (e.g., `24` px)—`SafeAreaContainer` automatically adds the phone's hardware notch inset on top of your base margin!
+
+================================================================================
+SOURCE: Chapter 11 — HUD Widgets, Gamepad Focus & Visual Game Over Screens (https://abdulmohimen-m.github.io/gameshell/11-reusable-ui-widgets.html)
+================================================================================
+
+# 11. HUD Widgets, Gamepad Focus & Visual Game Over Screens
+
+[Lite + Pro] [🟢 @tool Visual Nodes (0 Code)] [🟡 Optional Snippets]
+
+Every custom UI control inside `res://addons/game_shell/components/` is registered as a global Godot node (`class_name`) that you can drop into your own gameplay HUDs, inventory screens, shops, and **Game Over / Victory popups** via **+ Add Child Node** (`Ctrl + A`)!
+
+> [Annotated Guide Screenshot: Interactive UI Showcase Gallery]
+
+::: info Preview Every Widget Live
+Run the project (`F5`) and click **UI Showcase** on the Main Menu (or call `GameShell.open_ui_showcase()`) to interactively test all widgets below across every theme preset!
+:::
+
+---
+
+## 1. `CircularProgressBar` (Radial Health, Stamina & Cooldown Rings)
+
+A `@tool` radial gauge that updates live right inside Godot's 2D Editor Viewport!
+
+1. Click **+ Add Child Node** (`Ctrl + A`), search **`CircularProgressBar`**, and click **Create**.
+2. In the **Inspector**, tune visually:
+   - **Min Value / Max Value / Value:** e.g., `0` to `100`, value `75`.
+   - **Ring Thickness:** `0.04` thin ring → `0.45` thick pie.
+   - **Start Angle Degrees & Clockwise:** Start at top (`-90°`) and fill clockwise or counter-clockwise.
+   - **Rounded Caps & Show Percentage:** Toggle smooth rounded arc tips or the centered `%` label.
+   - **Sync With Preset:** When checked (`On`), adopts the active theme preset's colors and ornamental ring textures! Uncheck (`Off`) to pick custom health/mana colors.
+3. Update its `value` from an `AnimationPlayer` track or 1 line of script (`$HealthRing.value = current_hp`).
+
+---
+
+## 2. `KineticScrollContainer` (Touch-Drag Momentum Lists)
+
+Replace standard `ScrollContainer` nodes with **`KineticScrollContainer`** for level-select grids, shop inventories, or leaderboards:
+- Smooth **single-finger touch drag with momentum coasting** after lifting your finger.
+- Automatically prevents accidental child button clicks while dragging!
+
+---
+
+## 3. `MobileLineEdit`, `MenuVirtualJoystick` & `InputRemapButton`
+
+- **`MobileLineEdit`:** Drop-in `LineEdit` with a one-tap **`×` Clear** button that auto-scrolls above mobile on-screen keyboards.
+- **`MenuVirtualJoystick`:** Standalone virtual stick (`FIXED`, `DYNAMIC`, or `FOLLOWING`) emitting `joystick_updated(output: Vector2)`.
+- **`InputRemapButton`:** Drop into any custom controls popup, type an `InputMap` action into **Action Name** in the Inspector (e.g., `jump`), and it handles key/gamepad capture and `user://settings.cfg` saving automatically!
+
+---
+
+## 4. `ManagedMenuRoot` & Steam Deck / Gamepad Focus (0 Code!)
+
+[🟢 No Code (2D Editor Node)]
+
+Whenever you build your own Shop, Dialogue Box, Inventory, or Credits scene:
+
+1. Use **`ManagedMenuRoot`** (**+ Add Child Node → `ManagedMenuRoot`**) as the root `Control` of your UI!
+   - It automatically applies the active **GameShell Theme**, wires **all 10 hover/click UI sound effects** onto every child button/slider/tab, and flips cleanly for **Arabic RTL**—with zero code.
+2. **Make Xbox, PlayStation & Steam Deck D-Pads Work Instantly:**
+   - On controllers, players cannot press D-pad Down/Up unless a button holds focus!
+   - Select your **`ManagedMenuRoot`** node, click **Assign…** next to **Initial Focus Node** in the Inspector, and click your default button (for example, `BuyButton` or `CloseButton`). Whenever your menu opens or becomes visible, GameShell focuses that button automatically for controller players!
+3. **Style Any Child Node Visually:** On any child `Button`, `PanelContainer`, or `Label`, open **Theme → Theme Type Variation** in the Inspector and type:
+   - **Buttons:** `PrimaryButton`, `SecondaryButton`, `DangerButton`, `IconButton`
+   - **Panels:** `CardPanel`, `ModalPanel`, `SettingRowPanel`
+   - **Labels:** `TitleLabel`, `SubtitleLabel`, `MutedLabel`
+
+::: tip Optional Snippet: Swapping `"Press [E]"` vs `"Press (A)"` Prompts Live
+Want your HUD interaction prompt to switch automatically the moment the player touches an Xbox/PlayStation controller, keyboard, or mobile screen? Connect to `GameShell.input_device_changed`:
+```gdscript
+func _ready() -> void:
+	GameShell.input_device_changed.connect(_on_device_changed)
+
+func _on_device_changed(device: int) -> void:
+	# 0 = Desktop Mouse/Keyboard, 1 = Gamepad, 2 = Touch
+	match device:
+		1: $InteractHint.text = "Press (A) to Open Chest"
+		2: $InteractHint.text = "Tap to Open Chest"
+		_: $InteractHint.text = "Press [E] to Open Chest"
+```
+:::
+
+---
+
+## 5. Recipe: Build a Visual "Game Over" or "Victory" Screen in 60 Seconds (0 Code Setup!)
+
+[🟢 No Code UI Assembly]
+
+Every game needs an end-of-run overlay when the player dies or clears a stage. Here is how to build one visually in Godot's 2D Viewport without writing a UI script:
+
+1. Inside your gameplay level (or as a reusable `res://ui/game_over_overlay.tscn` scene), add a **`CanvasLayer`** node (set **Layer** to `85`).
+2. Inside the `CanvasLayer`, add a **`ManagedMenuRoot`** node named `GameOverPopup` (set **Anchors Preset → Full Rect**):
+   - Set **Pause Behavior** = **`Disable Pause (Title / Cutscene / Game Over)`** *(blocks the `Esc` Pause Menu while Game Over is on screen)*.
+   - Check **Pause Tree When Visible** = **`On`** *(automatically freezes remaining enemies & bullets the instant `GameOverPopup` becomes visible!)*.
+   - Click the **eye icon** next to `GameOverPopup` in the Scene Tree to start it **hidden** (`Visible = Off`).
+3. Inside `GameOverPopup`, add a centered **`PanelContainer`** (`Theme Type Variation` = `ModalPanel`), a `VBoxContainer`, a `Label` (`"GAME OVER"`, `Theme Type Variation` = `TitleLabel`), and three **`GameShellActionButton`** nodes:
+   - **Retry Button:** `Text = "Try Again"`, `Button Style = PrimaryButton`, **`Action = Restart Current Scene`**, `Show Loading Screen = Off`.
+   - **Load Checkpoint Button:** `Text = "Load Last Save"`, `Button Style = SecondaryButton`, **`Action = Continue Latest Save`** *(auto-hides if no save exists!)*.
+   - **Main Menu Button:** `Text = "Main Menu"`, `Button Style = SecondaryButton`, **`Action = Return To Main Menu`**.
+4. Select `GameOverPopup` and assign **Initial Focus Node** → your **Retry Button** (so controller players can press `(A)` immediately to retry!).
+
+Now, triggering the entire Game Over freeze, theme styling, UI audio, gamepad focus, and Retry/Main Menu flow when your player's health reaches `0` is literally **one property** (or an `AnimationPlayer` track):
+```gdscript
+$CanvasLayer/GameOverPopup.visible = true
+```
+
+================================================================================
+SOURCE: Chapter 12 — Multi-Language Localization & Arabic RTL (https://abdulmohimen-m.github.io/gameshell/12-localization-and-rtl.html)
+================================================================================
+
+# 12. Multi-Language Localization, Fonts & Automatic Arabic RTL
+
+[Lite + Pro] [🟢 No Code (Spreadsheet + Inspector)]
+
+GameShell ships translated into **4 languages** out of the box—**English (`en`), Arabic (`ar`), Spanish (`es`), and Japanese (`ja`)**—including bundled open-source fallback fonts (`NotoSansArabic` and `NotoSansJP`) and **automatic Right-to-Left (`RTL`) layout mirroring** whenever Arabic (or Hebrew/Persian/Urdu) is selected!
+
+> [Annotated Guide Screenshot: Automatic Arabic RTL Layout Mirroring and Japanese CJK Font Support]
+
+---
+
+## Task 1: Edit Existing Text or Add Your Own Translation Keys (0 Code)
+
+[🟢 No Code (Spreadsheet Only)]
+
+1. Open `addons/game_shell/localization/translations.csv` in **Google Sheets, LibreOffice Calc, Excel, or VS Code** (always save as **UTF-8 Comma-Separated `.csv`**).
+2. Each row starts with a unique uppercase key (`keys`), followed by one column per language (`en,ar,es,ja`):
+   ```csv
+   keys,en,ar,es,ja
+   HUD_QUEST_COMPLETE,Quest Complete!,اكتملت المهمة!,¡Misión completada!,クエスト完了！
+   HUD_GOLD_COINS,Gold Coins,عملات ذهبية,Monedas de oro,ゴールド
+   ```
+3. To use your new key on **any** `Label` or `Button` in Godot, simply type `HUD_QUEST_COMPLETE` into the node's **Text** property in the Inspector! Godot's `TranslationServer` automatically displays the translated text for the active language.
+
+---
+
+## Task 2: Remove Languages You Don't Support (0 Code)
+
+Shipping your game in **English and Spanish only**? You don't need to edit any scripts to remove unused languages from the Main Menu and Settings Menu dropdowns:
+
+1. Open `res://addons/game_shell/resources/default_menu_config.tres` in the **Inspector**.
+2. Scroll down to **Saves & Localization → Supported Locales** (`PackedStringArray`).
+3. Delete the language codes you don't need (for example, keep only `en` and `es`).
+4. Press **`Ctrl + S`** to save—both the Main Menu language bar and **Settings → Language** will immediately list only English and Spanish!
+
+---
+
+## Task 3: Add a Brand-New Language (e.g., French `fr` or German `de` — 0 Code)
+
+1. Open `addons/game_shell/localization/translations.csv` and add a new column header (`fr` or `de`) at the end of row 1:
+   ```csv
+   keys,en,ar,es,ja,fr
+   MENU_PLAY,New Game,لعبة جديدة,Nueva partida,ニューゲーム,Nouvelle Partie
+   ```
+2. Fill in the `fr` column for your rows and save the CSV (Godot will generate `translations.fr.translation` automatically!).
+3. Open `res://addons/game_shell/resources/default_menu_config.tres` in the **Inspector** → **Supported Locales**, click **+ Add Element**, and type `fr`.
+4. *(Optional Friendly Label)* If you want `"Français"` instead of `"FR"` in the dropdown, add `{"code": "fr", "label": "Français"}` to `LANG_OPTIONS` in `main_menu.gd` and `LOCALES` in `settings_menu.gd`.
+
+---
+
+## Task 4: How Automatic Right-to-Left (RTL) Mirroring Works
+
+In Arabic (`ar`), Hebrew (`he`), Persian (`fa`), and Urdu (`ur`), players read from **right to left**—meaning labels align right, `HBoxContainer` rows reverse order so labels sit on the right and sliders/dropdowns sit on the left, and checkboxes mirror cleanly.
+
+GameShell's `LocalizationService` handles this automatically:
+- Whenever `GameShell.set_language("ar")` is called, GameShell switches every registered menu root (`MainMenu`, `SettingsMenu`, `SaveSlotsMenu`, `PauseMenu`, `LoadingScreen`, plus any custom scene where you called `GameShell.register_managed_root(self)`) to `Control.LAYOUT_DIRECTION_RTL`.
+- Switching back to `"en"`, `"es"`, or `"ja"` restores `Control.LAYOUT_DIRECTION_LTR` instantly—no scene reload required!
+- Using a custom Latin display font on a new theme? Add `res://addons/game_shell/assets/fonts/NotoSansArabic.ttf` and `NotoSansJP.otf` into your font's **Fallbacks** array in the Godot Inspector so Arabic and Japanese characters never render as blank `□` boxes!
+
+================================================================================
+SOURCE: Chapter 13 — Release Checklist, Safe Addon Updates, FAQ & AI Advisor (https://abdulmohimen-m.github.io/gameshell/13-troubleshooting-and-ai.html)
+================================================================================
+
+# 13. Release Checklist, Safe Addon Updates, FAQ & AI Advisor
+
+[Lite + Pro] [Pro: ui-upgrade AI Theme Skill]
+
+Ready to export your game for **Steam, itch.io (Web / Desktop), Android, or iOS**—or updating GameShell to a newer version? Start with the checklists below!
+
+---
+
+## Part 1: "Before You Ship" Pre-Launch Checklist (0 Code)
+
+Before exporting your public build or jam submission, open `res://menu_config.tres` (or `res://addons/game_shell/resources/default_menu_config.tres`) in the **Inspector** and review these switches:
+
+1. **Hide Developer Preview Controls:**
+   - Uncheck **`Show Main Menu Demo Bar`** (`Off`) — hides the top theme/language/portrait switcher bar.
+   - Uncheck **`Show UI Showcase Button`** (`Off`) — hides the widget gallery button on Main Menu and Pause Menu.
+2. **Lock Your Game's Signature Theme & Trim Unused Assets:**
+   - Confirm **`Default Preset Id`** matches your game's theme, and uncheck **`Show Theme Selector In Settings`** (`Off`).
+   - *(Optional — Cut Export Size by 60–80%)* Remove unused presets from **`Presets`**, delete unused preset folders under `res://addons/game_shell/presets/`, and delete the `res://demo/` sandbox folder (`demo_game.tscn`).
+3. **Check Music Handoff:**
+   - If your gameplay levels play their own music tracks, check **`Stop Menu Bgm On Gameplay`** (`On`) (or drop **`GameShellSceneConfig`** into each level).
+4. **Match Your Target Platform:**
+   - **PC / Steam / Console Only:** Uncheck **`Show Mobile Touch Settings`** (`Off`) and **`Show Orientation In Settings`** (`Off`).
+   - **iOS / Android Mobile:** Uncheck **`Show Quit Button`** (`Off`) (Apple iOS guidelines discourage Quit buttons in mobile apps).
+   - **Single-Language Games:** Keep only your shipped language in **`Supported Locales`** (e.g. `en`) and uncheck **`Show Language Tab`** (`Off`).
+   - **itch.io HTML5 Web Builds:** In itch.io's *Edit game → Embed options*, leave *"Automatically start on page load"* **OFF** so the player's *"Click to Run"* tap unlocks browser WebAudio immediately!
+5. **Reset Local Test Settings Once:** Run your game (`F5`) and click **Settings → Reset Defaults** (or delete `settings.cfg` via **Project → Open User Data Folder**) to test the exact first-boot experience new players will see!
+
+---
+
+## Part 2: How to Update GameShell Without Losing Your Customizations
+
+Want to be able to drop in future `addons/game_shell/` updates cleanly without overwriting a single setting, button, or custom theme? Keep your project files outside `res://addons/game_shell/`:
+
+1. **Save Your Config at `res://menu_config.tres`:**
+   - In Godot's **FileSystem** dock, right-click `res://addons/game_shell/resources/default_menu_config.tres` → **Duplicate…** and save it at the root of your project as:
+     **`res://menu_config.tres`**
+   - GameShell automatically checks for **`res://menu_config.tres` first** at boot (falling back to `default_menu_config.tres` only if `res://menu_config.tres` doesn't exist)!
+2. **Keep Custom Visual Menus & Themes in Your Own Folders:**
+   - Save custom drag-and-drop scenes (`ManagedMenuRoot` + `GameShellActionButton`) in **`res://ui/`**.
+   - Save duplicated custom `MenuPreset` themes in **`res://themes/`**.
+   - Keep custom keybinds in `res://menu_config.tres` → **`Extra Rebindable Actions`**, and custom buttons in **`Custom Menu Buttons`**.
+   - *(If you also customized `addons/game_shell/localization/translations.csv`, keep a backup copy before replacing `addons/game_shell/`!)*
+
+---
+
+## Part 3: Top Beginner Questions & Instant Fixes
+
+### 1. "Why does `main_menu.tscn` or `pause_menu.tscn` look empty when I open it in Godot's 2D Viewport?"
+Built-in screens generate their responsive containers dynamically at runtime so they can automatically reflow between `16:9` Desktop Landscape and `9:16` Mobile Portrait and mirror for Arabic RTL.
+- To **reposition, dock (*Left / Center / Right / Split*), nudge `(X, Y)` offsets, or add a PNG Logo** with zero code, use **`Main Menu Layout & Branding`** and **`Pause Menu Layout`** in `default_menu_config.tres` / `res://menu_config.tres` ([Chapter 02](https://abdulmohimen-m.github.io/gameshell/02-main-menu-and-boot.html) & [Chapter 04](https://abdulmohimen-m.github.io/gameshell/04-pause-menu.html)).
+- To drag buttons around freely on Godot's 2D canvas, create a scene with **`ManagedMenuRoot`** + **`GameShellActionButton`** ([Chapter 03 → Method C](https://abdulmohimen-m.github.io/gameshell/03-buttons-customization.html)).
+
+### 2. "Why does Main Menu music keep playing when I enter Level 1?"
+Open `default_menu_config.tres` (or `res://menu_config.tres`) and check **`Audio & Music Handoff → Stop Menu Bgm On Gameplay`** (`On`)—or add a **`GameShellSceneConfig`** node to your level to crossfade smoothly into a level-specific track ([Chapter 07 → Part 4](https://abdulmohimen-m.github.io/gameshell/07-backgrounds-and-audio.html)).
+
+### 3. "I entered my gameplay level and pressed `Escape`, why didn't the Pause Menu open?"
+Pausing is disabled on title menus so players can't pause the Main Menu. Add a **`GameShellSceneConfig`** node (`Enable Pause In Scene = On`) to your gameplay level—or call `GameShell.set_pause_enabled(true)` in `_ready()` ([Chapter 04](https://abdulmohimen-m.github.io/gameshell/04-pause-menu.html)).
+
+### 4. "Why is the `Continue` button missing on my Main Menu?"
+`Continue` hides itself automatically when the player has **zero saved games** (or when **Show Save Load Buttons** is unchecked). Once you save at least one slot in-game, `Continue` appears automatically!
+
+### 5. "I changed `Default Preset Id`, why did the old theme still load?"
+GameShell remembers the player's last active theme in `user://settings.cfg`. Click **Settings → Reset Defaults** once in-game (twice to confirm) to load your new `Default Preset Id`.
+
+### 6. "Where are `user://settings.cfg` and `user://saves/` stored on my computer?"
+In the Godot Editor, click **Project → Open User Data Folder** in the top menu bar to open the folder in Windows Explorer / macOS Finder.
+
+### 7. "My own gameplay sounds aren't affected by the Settings → `SFX` volume slider!"
+Select your `AudioStreamPlayer` / `AudioStreamPlayer2D` / `AudioStreamPlayer3D` nodes in your gameplay scenes and change their **Bus** dropdown in the Inspector from `Master` to **`SFX`** (and level music nodes to **`Music`**).
+
+### 8. "My custom enemy or timer keeps moving even while the Pause Menu is open!"
+Check that node's **Process → Mode** property at the bottom of the Godot Inspector and set it to **`Inherit`** (default) or **`Pausable`**—not `Always`.
+
+### 9. "Controller D-pad doesn't highlight buttons on my custom Shop / Game Over popup!"
+Use **`ManagedMenuRoot`** as the popup's root node and assign **Initial Focus Node** in the Inspector to your default button so gamepads and Steam Deck grab focus automatically ([Chapter 11](https://abdulmohimen-m.github.io/gameshell/11-reusable-ui-widgets.html)).
+
+### 10. "How do I reopen this User Guide directly from inside the Godot Editor?"
+Click **Project → Tools → GameShell: Open User Guide** in Godot's top menu bar to launch this online manual directly in your browser!
+
+---
+
+## Part 4: Use Any Free AI as Your Personal Manual Advisor
+
+Even if you never use an AI coding IDE, you can turn **free ChatGPT, Claude, Gemini, or Google NotebookLM** into a personal Godot tutor that reads this official manual and outputs a **tailored, zero-hallucination checklist** for your exact game:
+
+1. Click **`🤖 Copy Full Manual for AI`** in the gold bar at the top of any page (or paste `https://abdulmohimen-m.github.io/gameshell/llms-full.txt` into link-reading tools like **NotebookLM**, **Gemini**, or **Perplexity**).
+2. Paste the copied manual into your AI chat, then add one of the **4 fill-in-the-blank requests** below before pressing Send:
+
+### 1. 🗺️ Custom Setup Checklist for Your Game
+```text
+I pasted the GameShell manual above. I'm building a [2D PC / Mobile Portrait] [genre] game using GameShell [Lite / Pro], and I [do / don't] need save slots. Give me a numbered checklist of exact Godot Inspector steps from the manual to configure GameShell for my game.
+```
+
+### 2. 🖱️ "Tell Me Where to Click" Task Helper
+```text
+Using only the GameShell manual above, walk me step-by-step through [hiding unused settings / adding a Credits button / crossfading level music], preferring zero-code Godot Inspector steps.
+```
+
+### 3. 🩺 Symptom Troubleshooter
+```text
+Here is what happened when I pressed Play in Godot: [describe what happened]. Check the GameShell manual above and tell me which step, resource property, or checkbox I missed.
+```
+
+### 4. 🌍 Native-Language Tutor (Any Language)
+```text
+Guide me through setting up GameShell for my game in [Arabic / Spanish / Japanese / Portuguese / French], keeping exact English Godot Editor and Inspector property names in bold so I can find them easily on screen.
+```
+
+---
+
+## Part 5: Optional 1-Click IDE Coding Agent Skills
+
+If you work inside an AI-enabled code editor (**Antigravity, Cursor, Claude Code, or Codex**), GameShell bundles portable **AI Agent Skills** so your assistant knows every visual node, Inspector option, and API—whether you want it to **coach you through Inspector clicks** or **wire save scripts directly**:
+
+1. In Godot's top menu bar, click **Project → Tools → GameShell: Sync AI Agent Skill**.
+2. GameShell copies the skill reference files into `res://.agents/skills/`:
+   - [Lite + Pro] **`godot-game-shell`** — Full reference of `MenuConfig`, `ManagedMenuRoot`, `GameShellActionButton`, `GameShellSceneConfig`, save handlers, and headless verification (`verify_addon.ps1`). *(Tip: Ask your IDE agent `"Walk me through how to do X visually in the Godot Inspector"` anytime you want guided steps instead of automated code edits!)*
+   - [Pro] **`ui-upgrade`** — Structured 3-gate AI art workflow (whole-screen prompts → full-screen mockups → 9-slice element slicing & `tools/build_presets.gd` theme compilation) for generating custom UI themes.
+
+================================================================================
+END OF GAMESHELL MANUAL — READY FOR YOUR REQUEST
+Tell me about your Godot game or what you want to do (for example: "I'm making a 2D PC game, tell me step-by-step how to connect my first level, hide demo buttons, and enable Esc pausing"), and I will give you the exact steps from the manual!
