@@ -1,0 +1,9 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Godot AssetLib 1-click install: include only addons/game_shell/ and LICENSE.md in git archive zips
+/* export-ignore
+/addons !export-ignore
+/addons/game_shell !export-ignore
+/addons/game_shell/** !export-ignore
+/LICENSE.md !export-ignore

@@ -1,4 +1,4 @@
-# 13. Release Checklist, Safe Addon Updates, FAQ & AI Skills
+# 13. Release Checklist, Safe Addon Updates, FAQ & AI Advisor
 
 <span class="gs-badge gs-lite">Lite + Pro</span> <span class="gs-badge gs-pro">Pro: ui-upgrade AI Theme Skill</span>
 
@@ -75,15 +75,44 @@ Check that node's **Process → Mode** property at the bottom of the Godot Inspe
 Use **`ManagedMenuRoot`** as the popup's root node and assign **Initial Focus Node** in the Inspector to your default button so gamepads and Steam Deck grab focus automatically ([Chapter 11](./11-reusable-ui-widgets.md)).
 
 ### 10. "How do I reopen this User Guide directly from inside the Godot Editor?"
-Click **Project → Tools → GameShell: Open User Guide** in Godot's top menu bar!
+Click **Project → Tools → GameShell: Open User Guide** in Godot's top menu bar to launch this online manual directly in your browser!
 
 ---
 
-## Part 4: Optional 1-Click AI Coding Assistant Skills
+## Part 4: Use Any Free AI as Your Personal Manual Advisor
 
-Even when you work visually in the Godot Editor, GameShell bundles portable **AI Agent Skills** in case you ever use **Antigravity, Cursor, Claude Code, or Codex** and want your AI assistant to know every visual node, Inspector option, and API without guessing:
+Even if you never use an AI coding IDE, you can turn **free ChatGPT, Claude, Gemini, or Google NotebookLM** into a personal Godot tutor that reads this official manual and outputs a **tailored, zero-hallucination checklist** for your exact game:
+
+1. Click **`🤖 Copy Full Manual for AI`** in the gold bar at the top of any page (or paste `https://abdulmohimen-m.github.io/gameshell/llms-full.txt` into link-reading tools like **NotebookLM**, **Gemini**, or **Perplexity**).
+2. Paste the copied manual into your AI chat, then add one of the **4 fill-in-the-blank requests** below before pressing Send:
+
+### 1. 🗺️ Custom Setup Checklist for Your Game
+```text
+I pasted the GameShell manual above. I'm building a [2D PC / Mobile Portrait] [genre] game using GameShell [Lite / Pro], and I [do / don't] need save slots. Give me a numbered checklist of exact Godot Inspector steps from the manual to configure GameShell for my game.
+```
+
+### 2. 🖱️ "Tell Me Where to Click" Task Helper
+```text
+Using only the GameShell manual above, walk me step-by-step through [hiding unused settings / adding a Credits button / crossfading level music], preferring zero-code Godot Inspector steps.
+```
+
+### 3. 🩺 Symptom Troubleshooter
+```text
+Here is what happened when I pressed Play in Godot: [describe what happened]. Check the GameShell manual above and tell me which step, resource property, or checkbox I missed.
+```
+
+### 4. 🌍 Native-Language Tutor (Any Language)
+```text
+Guide me through setting up GameShell for my game in [Arabic / Spanish / Japanese / Portuguese / French], keeping exact English Godot Editor and Inspector property names in bold so I can find them easily on screen.
+```
+
+---
+
+## Part 5: Optional 1-Click IDE Coding Agent Skills
+
+If you work inside an AI-enabled code editor (**Antigravity, Cursor, Claude Code, or Codex**), GameShell bundles portable **AI Agent Skills** so your assistant knows every visual node, Inspector option, and API—whether you want it to **coach you through Inspector clicks** or **wire save scripts directly**:
 
 1. In Godot's top menu bar, click **Project → Tools → GameShell: Sync AI Agent Skill**.
 2. GameShell copies the skill reference files into `res://.agents/skills/`:
-   - <span class="gs-badge gs-lite">Lite + Pro</span> **`godot-game-shell`** — Full reference of `MenuConfig`, `ManagedMenuRoot`, `GameShellActionButton`, `GameShellSceneConfig`, save handlers, and headless verification (`verify_addon.ps1`).
+   - <span class="gs-badge gs-lite">Lite + Pro</span> **`godot-game-shell`** — Full reference of `MenuConfig`, `ManagedMenuRoot`, `GameShellActionButton`, `GameShellSceneConfig`, save handlers, and headless verification (`verify_addon.ps1`). *(Tip: Ask your IDE agent `"Walk me through how to do X visually in the Godot Inspector"` anytime you want guided steps instead of automated code edits!)*
    - <span class="gs-badge gs-pro">Pro</span> **`ui-upgrade`** — Structured 3-gate AI art workflow (whole-screen prompts → full-screen mockups → 9-slice element slicing & `tools/build_presets.gd` theme compilation) for generating custom UI themes.

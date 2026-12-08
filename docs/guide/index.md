@@ -1,6 +1,6 @@
 # GameShell — Complete Step-by-Step User Guide
 
-Welcome to **GameShell** (`res://addons/game_shell/`) for **Godot 4.7+**.
+Welcome to **GameShell** (`res://addons/game_shell/`) for **Godot 4.4 – 4.7+** *(100% pure GDScript addon; bundled showcase project pre-configured for Godot 4.7+)*.
 
 GameShell is designed **visual-first**: you can position menus, swap in a PNG game logo, add custom buttons, enable level pausing, crossfade level music, remap custom controls, and build drag-and-drop Game Over screens **directly in the Godot Inspector and 2D Viewport with zero code**—while still giving programmers clean 1-line GDScript hooks whenever needed.
 
@@ -16,6 +16,16 @@ Every tutorial begins with badges so you immediately know which edition it appli
 - <span class="gs-badge gs-pro">Pro</span> Uses extra genre themes, transition shaders/stingers, or automated theme-builder tools included in **GameShell Pro**.
 - <span class="gs-badge gs-nocode">🟢 No Code (Inspector / 2D Editor)</span> 100% point-and-click inside the Godot Inspector or 2D Viewport—zero programming required.
 - <span class="gs-badge gs-snippet">🟡 Optional Snippet</span> Optional 1–8 line GDScript alternative if you prefer scripting.
+
+---
+
+## 🤖 Optional Shortcut: Let AI Build a Custom Checklist From This Manual
+
+Don't want to read through all 13 chapters to figure out which checkboxes and nodes match your specific game?
+
+1. Click **`🤖 Copy Full Manual for AI`** in the bar at the top of any page (or share `https://abdulmohimen-m.github.io/gameshell/llms-full.txt` with URL-capable tools like **NotebookLM**, **Gemini**, or **Perplexity**).
+2. Paste into any free chat AI (**ChatGPT**, **Claude**, **Gemini**) and describe your game in plain words—in **any language**.
+3. Because the copied manual includes built-in **Advisor Rules**, the AI won't guess or invent broken scripts—it will give you a **numbered, Inspector-first click list** citing the exact chapters and screenshots below. See **[4 Ready-to-Copy Starter Prompts in Chapter 13](./13-troubleshooting-and-ai.md#part-4-use-any-free-ai-as-your-personal-manual-advisor)**.
 
 ---
 
@@ -40,4 +50,4 @@ Every tutorial begins with badges so you immediately know which edition it appli
 10. **[10. Mobile Virtual Joysticks & 9:16 Portrait Mode](./10-mobile-and-portrait.md)** — Drag dual virtual joysticks into your game, test touch controls with your mouse on PC, and support `9:16` Portrait phones.
 11. **[11. HUD Widgets, Gamepad Focus & Visual Game Over Screens](./11-reusable-ui-widgets.md)** — Use radial progress rings, momentum scroll lists, **`ManagedMenuRoot`** controller focus, dynamic input prompts, and a **zero-code Game Over / Victory popup**.
 12. **[12. Multi-Language Localization & Arabic RTL](./12-localization-and-rtl.md)** — Edit all text in Excel/Google Sheets (`translations.csv`), add or remove languages, and get automatic Arabic Right-to-Left layout mirroring.
-13. **[13. Release Checklist, Safe Addon Updates, FAQ & AI Skills](./13-troubleshooting-and-ai.md)** — Pre-launch checklist for Steam/Web/Mobile, keeping your config in `res://menu_config.tres` for worry-free addon updates, troubleshooting FAQ, and 1-click AI skills.
+13. **[13. Release Checklist, Safe Addon Updates, FAQ & AI Advisor](./13-troubleshooting-and-ai.md)** — Pre-launch checklist for Steam/Web/Mobile, keeping your config in `res://menu_config.tres` for worry-free addon updates, troubleshooting FAQ, free AI manual advisor prompts, and 1-click IDE agent skills.

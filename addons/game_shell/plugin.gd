@@ -5,25 +5,33 @@ const AUTOLOAD_NAME := "GameShell"
 const AUTOLOAD_PATH := "res://addons/game_shell/core/game_shell.gd"
 const TOOL_MENU_OPEN_GUIDE := "GameShell: Open User Guide"
 const TOOL_MENU_SYNC_SKILL := "GameShell: Sync AI Agent Skill"
-const LOCAL_GUIDE_CANDIDATES := [
-	"res://USER_GUIDE.html",
-	"res://docs/USER_GUIDE.html",
-]
+const TOOL_MENU_PRO_THEMES := "GameShell: Preview All 5 Pro Themes..."
 const ONLINE_GUIDE_URL := "https://abdulmohimen-m.github.io/gameshell/"
+const PRO_THEMES_PREVIEW_URL := "https://abdulmohimen-m.github.io/gameshell/06-themes-and-presets.html"
+const PRO_PRESET_SENTINEL_DIR := "res://addons/game_shell/presets/storybook"
 const PORTABLE_SKILL_DIR := "res://addons/game_shell/agent_skill"
 const WORKSPACE_SKILL_DIR := "res://.agents/skills/godot-game-shell"
 const PORTABLE_UI_UPGRADE_DIR := "res://addons/game_shell/agent_skill_ui_upgrade"
 const WORKSPACE_UI_UPGRADE_DIR := "res://.agents/skills/ui-upgrade"
 
+var _showing_pro_upgrade_item: bool = false
+
 
 func _enter_tree() -> void:
 	add_tool_menu_item(TOOL_MENU_OPEN_GUIDE, _on_open_user_guide_pressed)
 	add_tool_menu_item(TOOL_MENU_SYNC_SKILL, _on_sync_ai_skill_pressed)
+	var pro_abs := ProjectSettings.globalize_path(PRO_PRESET_SENTINEL_DIR)
+	if not DirAccess.dir_exists_absolute(pro_abs):
+		add_tool_menu_item(TOOL_MENU_PRO_THEMES, _on_preview_pro_themes_pressed)
+		_showing_pro_upgrade_item = true
 
 
 func _exit_tree() -> void:
 	remove_tool_menu_item(TOOL_MENU_OPEN_GUIDE)
 	remove_tool_menu_item(TOOL_MENU_SYNC_SKILL)
+	if _showing_pro_upgrade_item:
+		remove_tool_menu_item(TOOL_MENU_PRO_THEMES)
+		_showing_pro_upgrade_item = false
 
 
 func _enable_plugin() -> void:
@@ -39,14 +47,13 @@ func _disable_plugin() -> void:
 
 
 func _on_open_user_guide_pressed() -> void:
-	for res_candidate in LOCAL_GUIDE_CANDIDATES:
-		var abs_path := ProjectSettings.globalize_path(res_candidate)
-		if FileAccess.file_exists(abs_path):
-			OS.shell_open(abs_path)
-			print("GameShell: Opened local User Guide at %s" % abs_path)
-			return
 	OS.shell_open(ONLINE_GUIDE_URL)
 	print("GameShell: Opened online User Guide at %s" % ONLINE_GUIDE_URL)
+
+
+func _on_preview_pro_themes_pressed() -> void:
+	OS.shell_open(PRO_THEMES_PREVIEW_URL)
+	print("GameShell: Opened Pro Themes Showcase at %s" % PRO_THEMES_PREVIEW_URL)
 
 
 func _on_sync_ai_skill_pressed() -> void:
