@@ -136,7 +136,11 @@ func stop_bgm(fade_sec: float = 0.35) -> void:
 	)
 
 
-func _crossfade_bgm(stream: AudioStream) -> void:
+func crossfade_bgm(stream: AudioStream, fade_sec: float = BGM_FADE_DURATION) -> void:
+	_crossfade_bgm(stream, fade_sec)
+
+
+func _crossfade_bgm(stream: AudioStream, fade_sec: float = BGM_FADE_DURATION) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var current := _bgm_a if _active_bgm_is_a else _bgm_b
@@ -155,7 +159,7 @@ func _crossfade_bgm(stream: AudioStream) -> void:
 
 	_active_bgm_is_a = not _active_bgm_is_a
 	if stream == null:
-		stop_bgm(BGM_FADE_DURATION)
+		stop_bgm(fade_sec)
 		return
 
 	incoming.stream = stream
@@ -164,9 +168,9 @@ func _crossfade_bgm(stream: AudioStream) -> void:
 
 	_bgm_tween = create_tween()
 	_bgm_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	_bgm_tween.parallel().tween_property(incoming, "volume_db", -6.0, BGM_FADE_DURATION)
+	_bgm_tween.parallel().tween_property(incoming, "volume_db", -6.0, fade_sec)
 	if current.playing:
-		_bgm_tween.parallel().tween_property(current, "volume_db", -60.0, BGM_FADE_DURATION)
+		_bgm_tween.parallel().tween_property(current, "volume_db", -60.0, fade_sec)
 		_bgm_tween.tween_callback(current.stop)
 
 

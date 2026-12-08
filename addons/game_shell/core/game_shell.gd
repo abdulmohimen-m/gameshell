@@ -12,6 +12,7 @@ signal save_data_loaded(slot_id: String, data: Dictionary)
 signal scene_transition_started(target_scene: String, transition_id: StringName)
 signal scene_transition_completed(target_scene: String)
 
+const USER_CONFIG_OVERRIDE_PATH := "res://menu_config.tres"
 const DEFAULT_CONFIG_PATH := "res://addons/game_shell/resources/default_menu_config.tres"
 const PRESETS_DIR := "res://addons/game_shell/presets"
 const TRANSITION_OVERLAY_PATH := "res://addons/game_shell/screens/transition_overlay.tscn"
@@ -50,6 +51,8 @@ func _ready() -> void:
 	_ensure_input_actions()
 	_init_services()
 	_load_configuration()
+	if config != null:
+		settings_service.register_extra_actions(config.extra_rebindable_actions)
 	_apply_initial_state()
 	call_deferred("_init_overlays")
 
@@ -147,9 +150,27 @@ func play_ui_sfx(event_id: StringName) -> void:
 	ui_audio_service.play_sfx(event_id)
 
 
+func stop_bgm(fade_sec: float = 0.35) -> void:
+	theme_service.stop_bgm(fade_sec)
+
+
+func crossfade_bgm(stream: AudioStream, fade_sec: float = 0.5) -> void:
+	theme_service.crossfade_bgm(stream, fade_sec)
+
+
+func restart_current_scene(transition_id: StringName = &"fade", show_loading_screen: bool = false) -> void:
+	var current := get_tree().current_scene
+	if current != null and not current.scene_file_path.is_empty():
+		await change_scene(current.scene_file_path, transition_id, show_loading_screen)
+
+
 func change_scene(target_path: String, transition_id: StringName = &"", show_loading_screen: bool = true) -> void:
 	_init_overlays()
 	set_paused(false)
+	if config != null and config.stop_menu_bgm_on_gameplay:
+		var menu_path := config.main_menu_scene if not config.main_menu_scene.is_empty() else "res://addons/game_shell/screens/main_menu.tscn"
+		if target_path != menu_path and target_path != "res://addons/game_shell/screens/splash_screen.tscn":
+			stop_bgm(config.menu_bgm_fade_sec)
 	var chosen := transition_id
 	if chosen.is_empty():
 		var active := get_active_preset()
@@ -344,6 +365,8 @@ func load_game(slot_id: String) -> bool:
 	if current != null and current.scene_file_path == target_scene and _save_restorer_cb.is_valid():
 		close_save_slots()
 		set_paused(false)
+		if config != null and config.stop_menu_bgm_on_gameplay:
+			stop_bgm(config.menu_bgm_fade_sec)
 		_save_restorer_cb.call(data)
 		save_data_loaded.emit(slot_id, data)
 		return true
@@ -403,7 +426,9 @@ func _init_services() -> void:
 
 
 func _load_configuration() -> void:
-	if ResourceLoader.exists(DEFAULT_CONFIG_PATH):
+	if ResourceLoader.exists(USER_CONFIG_OVERRIDE_PATH):
+		config = ResourceLoader.load(USER_CONFIG_OVERRIDE_PATH) as MenuConfig
+	elif ResourceLoader.exists(DEFAULT_CONFIG_PATH):
 		config = ResourceLoader.load(DEFAULT_CONFIG_PATH) as MenuConfig
 	if config == null:
 		config = MenuConfig.new()

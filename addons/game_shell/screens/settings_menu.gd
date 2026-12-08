@@ -49,6 +49,8 @@ var _ui_scale_val: Label
 var _reduce_motion_toggle: CheckButton
 
 # Controls & Mobile Touch controls
+var _binds_box: VBoxContainer
+var _rendered_rebind_sig: String = ""
 var _controls_div_row: HBoxContainer
 var _mobile_touch_rows: Array[Control] = []
 var _vibration_toggle: CheckButton
@@ -407,25 +409,11 @@ func _build_display_tab() -> void:
 func _build_controls_tab() -> void:
 	var body := _make_tab_scroller("SETTINGS_TAB_CONTROLS")
 
-	var binds_box := VBoxContainer.new()
-	binds_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	binds_box.add_theme_constant_override("separation", 4)
-	body.add_child(binds_box)
-
-	var action_labels := {
-		&"move_up": "SETTINGS_ACT_UP",
-		&"move_down": "SETTINGS_ACT_DOWN",
-		&"move_left": "SETTINGS_ACT_LEFT",
-		&"move_right": "SETTINGS_ACT_RIGHT",
-		&"action_primary": "SETTINGS_ACT_PRIMARY",
-		&"mm_pause": "SETTINGS_ACT_PAUSE",
-	}
-	for act in SettingsService.REBINDABLE_ACTIONS:
-		var remap := InputRemapButton.new()
-		remap.action_name = act
-		remap.theme_type_variation = &"KeycapButton"
-		remap.custom_minimum_size = Vector2(86, 36)
-		_add_labeled_control(binds_box, action_labels.get(act, String(act)), remap)
+	_binds_box = VBoxContainer.new()
+	_binds_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_binds_box.add_theme_constant_override("separation", 4)
+	body.add_child(_binds_box)
+	_rebuild_rebind_rows()
 
 	var div_row := HBoxContainer.new()
 	_controls_div_row = div_row
@@ -558,7 +546,46 @@ func refresh_config_visibility() -> void:
 	for r in _mobile_touch_rows:
 		if is_instance_valid(r):
 			r.visible = show_mobile
+	_rebuild_rebind_rows()
 	_rebuild_locale_options()
+
+
+func _rebuild_rebind_rows() -> void:
+	if _binds_box == null:
+		return
+	var mm := get_node_or_null("/root/GameShell")
+	var cfg: MenuConfig = mm.config if mm != null else null
+	var ss: SettingsService = mm.settings_service if mm != null else null
+	if ss != null and cfg != null:
+		ss.register_extra_actions(cfg.extra_rebindable_actions)
+	var actions: Array[StringName] = ss.get_all_rebindable_actions() if ss != null else SettingsService.REBINDABLE_ACTIONS
+	var sig_parts := PackedStringArray()
+	for a in actions:
+		var lbl_part := ss.get_extra_action_label(a) if (ss != null and not SettingsService.REBINDABLE_ACTIONS.has(a)) else String(a)
+		sig_parts.append("%s=%s" % [String(a), lbl_part])
+	var new_sig := "|".join(sig_parts)
+	if new_sig == _rendered_rebind_sig and _binds_box.get_child_count() > 0:
+		return
+	_rendered_rebind_sig = new_sig
+	for c in _binds_box.get_children():
+		_binds_box.remove_child(c)
+		c.queue_free()
+
+	var action_labels := {
+		&"move_up": "SETTINGS_ACT_UP",
+		&"move_down": "SETTINGS_ACT_DOWN",
+		&"move_left": "SETTINGS_ACT_LEFT",
+		&"move_right": "SETTINGS_ACT_RIGHT",
+		&"action_primary": "SETTINGS_ACT_PRIMARY",
+		&"mm_pause": "SETTINGS_ACT_PAUSE",
+	}
+	for act in actions:
+		var remap := InputRemapButton.new()
+		remap.action_name = act
+		remap.theme_type_variation = &"KeycapButton"
+		remap.custom_minimum_size = Vector2(86, 36)
+		var row_label: String = str(action_labels[act]) if action_labels.has(act) else (ss.get_extra_action_label(act) if ss != null else String(act).capitalize())
+		_add_labeled_control(_binds_box, row_label, remap)
 
 
 func _rebuild_locale_options() -> void:

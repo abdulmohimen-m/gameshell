@@ -1,4 +1,4 @@
-# 09. Save & Load Slots with Live Screenshot Thumbnails
+# 09. Save & Load Slots, Live Thumbnails & Save Versioning
 
 <span class="gs-badge gs-lite">Lite + Pro</span> <span class="gs-badge gs-nocode">🟢 Inspector Slot Count</span> <span class="gs-badge gs-snippet">🟡 Copy-Paste 8 Lines</span>
 
@@ -35,6 +35,7 @@ func _exit_tree() -> void:
 # 1. GameShell calls this automatically whenever the player clicks "Save"
 func _collect_save_data() -> Dictionary:
 	return {
+		"save_version": 1,
 		"score": score,
 		"health": health,
 		"player_x": $Player.global_position.x,
@@ -56,25 +57,18 @@ func _apply_save_data(data: Dictionary) -> void:
 - **Cross-Scene Loading:** GameShell records which `.tscn` level the player was in (`meta["scene_path"]`) and which theme preset was active. Even if the player clicks **Continue** or **Load Game** from the Main Menu, GameShell transitions into the exact level `.tscn` first, waits for `_ready()` to register your handlers, and then hands your `Dictionary` to `_apply_save_data(data)`!
 
 ::: warning Save Plain Data Types Inside Your Dictionary
-JSON save files love plain numbers (`int`, `float`), strings (`String`), booleans (`bool`), `Array`, and `Dictionary`. Convert Godot `Vector2` / `Vector3` into `[x, y]` arrays or `{"x": pos.x, "y": pos.y}` dictionaries just like the example above!
+JSON save files love plain numbers (`int`, `float`), strings (`String`), booleans (`bool`), `Array`, and `Dictionary`. Convert Godot `Vector2` / `Vector3` into `player_x` / `player_y` numbers or `{"x": pos.x, "y": pos.y}` dictionaries just like the example above!
 :::
 
 ---
 
-## Step 2: Trigger Autosaves or Campfire Checkpoints From Code
+## Step 2: Trigger Autosaves or Campfire Checkpoints
 
-Want to autosave quietly into `"autosave"` (or `"slot_1"`) whenever the player touches a checkpoint flag—without opening the Save Slots menu?
-
-```gdscript
-func _on_checkpoint_body_entered(body: Node) -> void:
-	if body.is_in_group("player"):
-		await GameShell.save_game("slot_1", "Crystal Cavern Campfire", true)
-```
-
-Or open the visual Save Slots picker when the player interacts with a save statue:
-```gdscript
-GameShell.open_save_slots("SAVE") # Pass "LOAD" to open in Load-only mode
-```
+- **Visual Save Statue / Campfire Button (0 Code):** Place a **`GameShellActionButton`** on your campfire prompt with **`Action = Open Save Slots`**!
+- **Quiet Background Autosave (1 Line of Code):**
+  ```gdscript
+  await GameShell.save_game("slot_1", "Crystal Cavern Campfire", true)
+  ```
 
 ---
 
@@ -82,19 +76,49 @@ GameShell.open_save_slots("SAVE") # Pass "LOAD" to open in Load-only mode
 
 <span class="gs-badge gs-nocode">🟢 No Code (Inspector Only)</span>
 
-1. Open `res://addons/game_shell/resources/default_menu_config.tres` in the **Inspector**.
+1. Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector**.
 2. **To change how many slots appear (`1` to `20`):** Under **Saves & Localization → Max Save Slots**, set any number (default is `6`).
 3. **To turn Save/Load buttons off completely** (for arcade, multiplayer, or roguelike games): Under **Menu Buttons & Visibility**, uncheck **Show Save Load Buttons**.
 4. Save with **`Ctrl + S`**.
 
 ---
 
+## Step 4: Multi-Level Games (`GameState` Autoload) & Safe Save Versioning Across Patches
+
+### Combining Global Player Inventory with Per-Level State
+If your RPG or Metroidvania has 20 rooms and stores persistent gold, inventory, and quests in your own global Autoload (for example, `/root/PlayerData`), you don't have to copy-paste inventory code into every level! Connect your Autoload directly to GameShell's `save_data_requested` and `save_data_loaded` signals once:
+
+```gdscript
+# Inside your own persistent PlayerData.gd Autoload:
+extends Node
+
+var gold: int = 50
+var unlocked_double_jump: bool = false
+
+func _ready() -> void:
+	GameShell.save_data_requested.connect(_on_save_requested)
+	GameShell.save_data_loaded.connect(_on_save_loaded)
+
+func _on_save_requested(_slot_id: String, out_payload: Dictionary) -> void:
+	var data: Dictionary = out_payload.get("data", {})
+	data["save_version"] = 2
+	data["gold"] = gold
+	data["unlocked_double_jump"] = unlocked_double_jump
+	out_payload["data"] = data
+
+func _on_save_loaded(_slot_id: String, data: Dictionary) -> void:
+	gold = int(data.get("gold", 50))
+	unlocked_double_jump = bool(data.get("unlocked_double_jump", false))
+```
+
+### Protecting Old Player Saves When You Ship Patch 1.1+
+Always read keys using **`data.get("new_feature_key", safe_default)`** and include `"save_version": 1`. When you ship Patch 1.1 on Steam or itch.io with new abilities or stats, players loading an older v1 save file automatically receive `safe_default` instead of crashing!
+
+---
+
 ## Advanced: Swap In Encrypted Saves or Steam Cloud (`SaveProvider`)
 
-Need encrypted binary files or custom cloud sync instead of plain JSON files in `user://saves/`?
-1. Create a new script extending `SaveProvider` (`res://addons/game_shell/services/save_provider.gd`) and override `list_slots()`, `save_slot()`, `load_slot()`, `delete_slot()`, and `has_slot()`.
-2. Register your provider once at startup:
-   ```gdscript
-   GameShell.save_service.set_provider(MyEncryptedSaveProvider.new())
-   ```
-   Every menu screen (`Continue`, `Load Game`, `Save Slots`) will immediately use your custom backend with zero UI changes!
+Need encrypted binary files or custom Steam Cloud sync instead of JSON files in `user://saves/`? Subclass `SaveProvider` (`res://addons/game_shell/services/save_provider.gd`), override `list_slots()`, `save_slot()`, `load_slot()`, `delete_slot()`, and `has_slot()`, and register it once at startup:
+```gdscript
+GameShell.save_service.set_provider(MyEncryptedSaveProvider.new())
+```

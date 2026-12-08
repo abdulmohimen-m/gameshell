@@ -1,23 +1,23 @@
-# 03. Adding, Removing & Customizing Menu Buttons
+# 03. Adding, Removing & Drag-and-Drop Menu Buttons
 
-<span class="gs-badge gs-lite">Lite + Pro</span> <span class="gs-badge gs-nocode">🟢 No Code</span> <span class="gs-badge gs-snippet">🟡 Copy-Paste GDScript</span>
+<span class="gs-badge gs-lite">Lite + Pro</span> <span class="gs-badge gs-nocode">🟢 100% No Code (Inspector & 2D Viewport)</span>
 
-Every game needs slightly different menu buttons:
+Every game needs different menu buttons:
 - An arcade or roguelike game might only want **New Game**, **Settings**, and **Quit** (no Save/Load slots).
-- When shipping your finished game, you will want to **hide the Top Demo Switcher Bar** and the **UI Showcase** button.
-- You might also want to add a **Credits**, **Level Select**, or **Join Our Discord** button!
+- Before shipping, you will want to **hide the Top Demo Switcher Bar** and the **UI Showcase** button.
+- You might want to add **Credits**, **Level Select**, or **Join Our Discord**—or design a **100% freeform drag-and-drop `.tscn` Main Menu** in Godot's 2D Viewport!
 
-This chapter shows you **three ways** to do it—starting with **zero-code checkboxes** in the Inspector.
+All **three** methods below require **zero lines of code**.
 
 ---
 
-## Method A: Hide Built-In Bars & Buttons with Checkboxes (0 Lines of Code)
+## Method A: Hide Built-In Bars & Buttons with Checkboxes (0 Code)
 
 <span class="gs-badge gs-nocode">🟢 No Code (Inspector Only)</span>
 
 ![Before vs After Unchecking 3 Checkboxes in MenuConfig](/images/ig_03_before_after_clean_menu.png)
 
-1. In the **FileSystem** dock, double-click `res://addons/game_shell/resources/default_menu_config.tres`.
+1. In the **FileSystem** dock, double-click `res://addons/game_shell/resources/default_menu_config.tres` (or your root `res://menu_config.tres`).
 2. In the **Inspector** dock on the right, look under **Menu Buttons & Visibility**:
 
 ![Zero-Code Button & Tab Visibility Checkboxes in MenuConfig](/images/ed_05_menu_config_toggles.png)
@@ -26,82 +26,56 @@ This chapter shows you **three ways** to do it—starting with **zero-code check
 | :--- | :--- |
 | **Show Main Menu Demo Bar** | Hides the top header bar (Theme Preset pills, Language dropdown, and Portrait toggle) on the Main Menu. **Uncheck this before releasing your game!** |
 | **Show UI Showcase Button** | Hides the **UI Showcase** button on **both** the Main Menu and the Pause Menu. **Uncheck this before releasing your game!** |
-| **Show Save Load Buttons** | Hides **Continue** and **Load Game** on the Main Menu, and hides **Save Game** and **Load Game** on the Pause Menu (perfect for arcade, score-attack, or autosave-only games). |
-| **Show Quit Button** | Hides the red **Quit** button on the Main Menu and Pause Menu (useful for iOS/Android mobile builds; Web builds hide `Quit` automatically). |
+| **Show Save Load Buttons** | Hides **Continue** and **Load Game** on the Main Menu, and hides **Save Game** and **Load Game** on the Pause Menu (ideal for arcade or autosave-only games). |
+| **Show Quit Button** | Hides the red **Quit** button on the Main Menu and Pause Menu (useful for iOS/Android builds; Web builds hide `Quit` automatically). |
 
-3. Press **`Ctrl + S`** to save `default_menu_config.tres`, then press **`F5`** to see your clean, production-ready menu!
-
----
-
-## Method B: Add Your Own Custom Buttons (`Credits`, `Discord`, `Level Select`)
-
-<span class="gs-badge gs-snippet">🟡 Copy-Paste GDScript</span>
-
-Want to add a custom button to the built-in Main Menu that **automatically matches the active theme's art, plays hover/click sound effects, resizes in `9:16` Portrait mode, and works with gamepads**?
-
-1. In Godot's **FileSystem** dock, open `res://addons/game_shell/screens/main_menu.gd` (double-click it to open the **Script** editor).
-2. Scroll down to around **line 255** (right above `var settings_btn := _make_menu_btn(...)`).
-3. Paste any of these ready-made button blocks into `btn_stack`:
-
-### Example 1: Add a "Credits" or "Level Select" Scene Button
-```gdscript
-	var credits_btn := _make_menu_btn("Credits", &"SecondaryButton", func() -> void:
-		GameShell.change_scene("res://screens/credits_screen.tscn", &"fade", false)
-	)
-	btn_stack.add_child(credits_btn)
-```
-
-### Example 2: Add a "Join Discord" / Steam Wishlist External Link Button
-```gdscript
-	var discord_btn := _make_menu_btn("Join Discord", &"SecondaryButton", func() -> void:
-		OS.shell_open("https://discord.gg/your-invite-code")
-	)
-	btn_stack.add_child(discord_btn)
-```
-
-::: tip Choosing Button Visual Styles (`theme_type_variation`)
-Change the second argument in `_make_menu_btn(...)` to control the button's look across every theme:
-- `&"PrimaryButton"` — Bright gold/hero call-to-action button (used for *New Game* and *Continue*).
-- `&"SecondaryButton"` — Clean standard menu button (used for *Settings* and *Load Game*).
-- `&"DangerButton"` — Crimson/destructive button (used for *Quit* and *Delete*).
-:::
-
-::: info Optional: Multi-Language Button Text
-If you type `"MENU_CREDITS"` instead of `"Credits"` as the button text and add a `MENU_CREDITS` row to `addons/game_shell/localization/translations.csv`, Godot will translate your new button automatically whenever the player switches languages!
-:::
+3. Press **`Ctrl + S`** to save, then press **`F5`** to see your clean menu!
 
 ---
 
-## Method C: Build a 100% Visual Drag-and-Drop `.tscn` Main Menu
+## Method B: Add Custom Buttons (*Credits*, *Level Select*, *Discord*) in the Inspector (0 Code)
 
-Prefer designing your Main Menu **completely visually** in Godot's 2D Viewport by dragging `Button`, `VBoxContainer`, and `TextureRect` nodes around by hand? You can!
+<span class="gs-badge gs-nocode">🟢 No Code (Inspector Only)</span>
 
-1. Click **Scene → New Scene** and choose **User Interface (`Control`)** as the root node. Name it `MyCustomMainMenu` and save it as `res://my_custom_main_menu.tscn`.
-2. Add a **`MenuBackground`** node as the first child (**+ Add Child Node → search `MenuBackground`**) so your custom scene gets GameShell's animated background art & shaders automatically.
-3. Add any standard Godot `PanelContainer`, `Label`, and `Button` nodes you want anywhere on screen.
-   - In the **Inspector** for each `Button` or `PanelContainer`, scroll down to **Theme → Theme Type Variation** and type `PrimaryButton`, `SecondaryButton`, `DangerButton`, `CardPanel`, or `ModalPanel` to give them GameShell's art!
-4. Attach a tiny script to `MyCustomMainMenu` (`Right-click root node → Attach Script`) so GameShell applies themes, UI sounds, and Arabic RTL mirroring to your visual scene automatically:
-   ```gdscript
-   extends Control
+Want to add new buttons to the built-in Main Menu (or Pause Menu) without opening any script?
 
-   func _ready() -> void:
-       GameShell.set_pause_enabled(false)
-       GameShell.register_managed_root(self)
+1. Open `default_menu_config.tres` (or `res://menu_config.tres`) in the **Inspector**.
+2. Under **Menu Buttons & Visibility**, find **Custom Menu Buttons** (`Array[MenuCustomButton]`) and click **+ Add Element**.
+3. Click `<empty>` on the new slot and choose **New MenuCustomButton**, then click it to expand its visual fields:
+   - **Text:** Type `"Credits"` (or type a translation key like `"MENU_CREDITS"` from `translations.csv` for automatic multi-language support!).
+   - **Button Style:** Choose **`SecondaryButton`** (standard), **`PrimaryButton`** (hero highlight), or **`DangerButton`** (red accent).
+   - **To open a Godot scene (e.g., Credits or Level Select):** Click the folder icon next to **Target Scene** and pick `res://screens/credits_screen.tscn` (plus your preferred **Transition Style** and **Show Loading Screen** checkbox).
+   - **To open an external link (e.g., Discord or Steam Wishlist):** Paste `"https://discord.gg/your-invite"` into **External Url**.
+   - **Where should it appear?** Check **Show On Main Menu** (`On`), **Show On Pause Menu** (`On`), or both!
+   - **Sfx Role:** Leave on `click`, or pick `back`, `tab_switch`, `error`, or `silent`.
+4. Press **`Ctrl + S`**! Your button automatically adopts the active theme's art, plays hover/click SFX, resizes in `9:16` Portrait mode, and works with gamepads.
 
-   func _exit_tree() -> void:
-       GameShell.unregister_managed_root(self)
+---
 
-   # Connect your visual Buttons' pressed() signals in the Node -> Signals dock to these:
-   func _on_play_button_pressed() -> void:
-       GameShell.start_new_game()
+## Method C: Build a 100% Freeform Drag-and-Drop `.tscn` Menu in Godot's 2D Viewport (0 Code!)
 
-   func _on_settings_button_pressed() -> void:
-       GameShell.open_settings()
+<span class="gs-badge gs-nocode">🟢 No Code (2D Scene Editor Drag-and-Drop)</span>
 
-   func _on_load_button_pressed() -> void:
-       GameShell.open_save_slots("LOAD")
+Prefer dragging buttons, logos, and animated characters around **by hand on Godot's 2D Canvas**—completely outside `addons/game_shell/` so addon updates never touch your UI? GameShell includes two visual nodes built specifically for this: **`ManagedMenuRoot`** and **`GameShellActionButton`**.
 
-   func _on_quit_button_pressed() -> void:
-       get_tree().quit()
-   ```
-5. Finally, open `res://addons/game_shell/resources/default_menu_config.tres`, click the folder icon next to **Main Menu Scene**, and pick `res://my_custom_main_menu.tscn`! Now even clicking *Return to Main Menu* from the Pause Menu will return to **your** visual scene.
+1. Click **Scene → New Scene**, click **Other Node**, search **`ManagedMenuRoot`**, and click **Create**.
+   - Set its **Layout → Anchors Preset** at the top of the 2D toolbar to **Full Rect**.
+   - In the **Inspector**, set **Pause Behavior** to **`Disable Pause (Title / Cutscene / Game Over)`**.
+   - Save the scene in your own folder, e.g. `res://ui/my_main_menu.tscn`.
+2. *(Optional Animated Background)* Click **+ Add Child Node**, search **`MenuBackground`**, and click **Create** to pull in your active theme's background art and atmosphere shader automatically.
+3. Add **`GameShellActionButton`** nodes (**+ Add Child Node → search `GameShellActionButton`**) anywhere in your 2D Viewport—inside a `VBoxContainer`, `HBoxContainer`, or positioned freely by hand!
+4. Select each **`GameShellActionButton`** and pick what it does from the **Inspector → Action** dropdown:
+   - **`Start New Game`** *(set `Button Style = PrimaryButton`)*
+   - **`Continue Latest Save`** *(automatically hides itself when no save files exist!)*
+   - **`Open Load Slots`** / **`Open Settings`** *(set `Button Style = SecondaryButton`)*
+   - **`Change Scene`** *(pick any `.tscn` file such as `res://ui/credits.tscn` in `Target Scene`!)*
+   - **`Open External URL`** *(paste your Steam / Discord link in `External Url`)*
+   - **`Quit Game`** *(set `Button Style = DangerButton`—automatically hides itself on HTML5 Web builds!)*
+5. **Enable Gamepad / Steam Deck D-Pad Focus (1 Click):** Select your root **`ManagedMenuRoot`** node, click **Assign…** next to **Initial Focus Node** in the Inspector, and pick your *Play / New Game* button!
+6. Finally, open `default_menu_config.tres` (or `res://menu_config.tres`), click the folder icon next to **Main Menu Scene**, and select `res://ui/my_main_menu.tscn`.
+
+Press **`F5`**—your hand-crafted visual scene automatically receives GameShell's 9-slice theme textures, all 10 UI hover/click sounds, gamepad focus, and Arabic RTL mirroring with **zero lines of GDScript**!
+
+::: info Optional: Prefer Wiring a Custom Callback in GDScript?
+On any `Button` inside a `ManagedMenuRoot` (or inside `main_menu.gd`), you can still connect its `pressed` signal normally in GDScript and call `GameShell.start_new_game()`, `GameShell.open_settings()`, `GameShell.open_save_slots("LOAD")`, or `GameShell.change_scene("res://levels/hub.tscn")`.
+:::

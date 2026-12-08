@@ -11,6 +11,7 @@ MENU_SETTINGS,Settings,الإعدادات,Ajustes,設定
 MENU_QUIT,Quit,خروج,Salir,終了
 MENU_PAUSE,Pause,إيقاف مؤقت,Pausa,ポーズ
 MENU_RESUME,Resume,استئناف,Reanudar,再開
+MENU_RESTART,Restart Level,إعادة المستوى,Reiniciar nivel,リスタート
 MENU_SAVE_GAME,Save Game,حفظ اللعبة,Guardar partida,セーブ
 MENU_MAIN_MENU,Main Menu,القائمة الرئيسية,Menú principal,タイトルへ戻る
 MENU_THEME_LABEL,Theme Preset,السمة الجاهزة,Tema visual,テーマプリセット

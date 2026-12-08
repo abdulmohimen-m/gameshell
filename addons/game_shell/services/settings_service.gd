@@ -68,11 +68,52 @@ const DEFAULTS := {
 var _config := ConfigFile.new()
 var _default_bindings: Dictionary = {}
 var _settings_path: String = CONFIG_PATH
+var _extra_actions: Array[StringName] = []
+var _extra_action_labels: Dictionary = {}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_capture_default_bindings()
+
+
+func register_extra_actions(entries: PackedStringArray) -> void:
+	_extra_actions.clear()
+	_extra_action_labels.clear()
+	for raw in entries:
+		var cleaned := raw.strip_edges()
+		if cleaned.is_empty():
+			continue
+		var act_str := cleaned
+		var label_str := ""
+		var colon_idx := cleaned.find(":")
+		if colon_idx > 0:
+			act_str = cleaned.substr(0, colon_idx).strip_edges()
+			label_str = cleaned.substr(colon_idx + 1).strip_edges()
+		if act_str.is_empty():
+			continue
+		var act_name := StringName(act_str)
+		if not REBINDABLE_ACTIONS.has(act_name) and not _extra_actions.has(act_name):
+			_extra_actions.append(act_name)
+		if label_str.is_empty():
+			label_str = act_str.capitalize()
+		_extra_action_labels[act_name] = label_str
+		if InputMap.has_action(act_name) and not _default_bindings.has(act_name):
+			_default_bindings[act_name] = InputMap.action_get_events(act_name).duplicate()
+
+
+func get_all_rebindable_actions() -> Array[StringName]:
+	var all: Array[StringName] = []
+	for a in REBINDABLE_ACTIONS:
+		all.append(a)
+	for extra in _extra_actions:
+		if not all.has(extra):
+			all.append(extra)
+	return all
+
+
+func get_extra_action_label(action: StringName) -> String:
+	return str(_extra_action_labels.get(action, String(action).capitalize()))
 
 
 func set_config_path_override(path: String) -> void:
@@ -269,7 +310,7 @@ func _apply_display_settings() -> void:
 
 func _capture_default_bindings() -> void:
 	_default_bindings.clear()
-	for action in REBINDABLE_ACTIONS:
+	for action in get_all_rebindable_actions():
 		if InputMap.has_action(action):
 			_default_bindings[action] = InputMap.action_get_events(action).duplicate()
 
@@ -284,7 +325,7 @@ func _restore_default_input_map() -> void:
 func _apply_bindings_from_config() -> void:
 	if not _config.has_section("bindings"):
 		return
-	for action in REBINDABLE_ACTIONS:
+	for action in get_all_rebindable_actions():
 		for suffix in ["key", "joy"]:
 			var slot_key := "%s_%s" % [String(action), suffix]
 			if _config.has_section_key("bindings", slot_key):

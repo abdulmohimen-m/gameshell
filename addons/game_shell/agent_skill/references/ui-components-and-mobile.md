@@ -12,6 +12,9 @@
 | `InputRemapButton` | `Button` | Captures keyboard or gamepad button press and persists via `SettingsService.rebind_action()`. |
 | `SafeAreaContainer` | `MarginContainer` | Automatically pads `DisplayServer.get_display_safe_area()` notch/cutout insets. |
 | `MenuBackground` | `Control` (`@tool`) | Layered backdrop (`ColorRect` + `TextureRect` + `VideoStreamPlayer`/`AnimatedSprite2D` + preset `ShaderMaterial`). |
+| `ManagedMenuRoot` | `Control` | Zero-code root for custom `.tscn` menus/HUDs/Game Over overlays (`pause_behavior`, `initial_focus_node` for gamepads, `pause_tree_when_visible`, `silence_ui_sfx`). |
+| `GameShellActionButton` | `Button` (`@tool`) | Zero-code 2D Viewport button (`action` dropdown for New Game, Continue, Load/Save, Settings, Change Scene, Main Menu, Resume/Pause, Restart, External URL, Quit + `button_style` & `sfx_role`). |
+| `GameShellSceneConfig` | `Node` | Drop-in level helper enabling `Esc`/Gamepad pause, stopping menu BGM or crossfading `custom_bgm_stream`, and applying optional `preset_override_id` with zero code. |
 | `UIShowcasePanel` | `Control` | Built-in interactive gallery testing every UI control and live preset switching. |
 
 ## Theme Type Variations
